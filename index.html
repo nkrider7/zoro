@@ -333,6 +333,56 @@
       scrollbar-color: rgba(150, 150, 150, 0.25) transparent;
     }
 
+    /* Responsive Bookmark Card Container Queries */
+    .gh-bookmark-card {
+      container-type: inline-size;
+      min-width: 120px;
+      min-height: 120px;
+    }
+    .gh-bookmark-card__body {
+      padding: 12px 14px;
+    }
+    @container (max-width: 240px) {
+      .gh-bookmark-card__body {
+        padding: 8px 10px;
+        gap: 2px;
+      }
+      .gh-bookmark-card__domain {
+        font-size: 11px;
+      }
+      .gh-bookmark-card__title {
+        font-size: 11px;
+      }
+      .gh-bookmark-card__desc {
+        font-size: 10px;
+        -webkit-line-clamp: 1;
+      }
+      .gh-bookmark-card__url {
+        font-size: 10px;
+      }
+      .gh-bookmark-card__favicon {
+        width: 11px;
+        height: 11px;
+      }
+    }
+    @container (max-width: 175px) {
+      .gh-bookmark-card__body {
+        padding: 6px 8px;
+      }
+      .gh-bookmark-card__domain {
+        font-size: 10px;
+      }
+      .gh-bookmark-card__title {
+        font-size: 10px;
+      }
+      .gh-bookmark-card__desc {
+        display: none;
+      }
+      .gh-bookmark-card__url {
+        display: none;
+      }
+    }
+
     /* Active TOC item highlight */
     .active-toc {
       background-color: rgba(99, 102, 241, 0.12) !important;
@@ -571,77 +621,81 @@
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<p class="leading-relaxed  text-[var(--text-main)] bn-bg-orange bn-block-bg rounded-lg px-4 py-2.5 my-2.5">The AI Connection App is designed to facilitate low-latency, secure communication between local client environments and external AI inference engines.</p>
+<p class="leading-relaxed  text-[var(--text-main)] bn-bg-orange bn-block-bg rounded-lg px-4 py-2.5 my-2.5">The AI Connection App is designed to facilitate low-latency, secure communication between local client environments and external AI inference engine</p>
 <div class="h-2"></div>
 <div class="grid grid-cols-1 md:grid-flow-col md:auto-cols-fr gap-4 my-4">
 <div class="min-w-0 flex flex-col space-y-2">
-<div style="width:140px;max-width:100%;height:148px;" class="my-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
-            <a href="https://treg.to/local-business#pricing" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 no-underline text-inherit">
-              
-                <div class="w-full flex-1 min-h-[120px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)]">
-                  <img src="https://treg.to/media/og.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+<div style="width:140px;max-width:100%;height:148px;" class="gh-bookmark-card my-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
+            <a href="https://treg.to/local-business#pricing" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 min-h-0 h-full no-underline text-inherit">
+              <div class="gh-bookmark-card__media w-full flex-1 min-h-[60px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)] relative">
+                
+                  <img src="https://treg.to/media/og.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+                  <div style="display:none" class="w-full h-full items-center justify-center text-[var(--text-muted)]"><i data-lucide="link-2" class="h-5 w-5 opacity-60"></i></div>
+                
+              </div>
+              <div class="gh-bookmark-card__body flex flex-col gap-1 min-w-0 shrink-0">
+                <div class="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] min-w-0">
+                  <img src="https://treg.to/logos/jev.png" alt="" class="gh-bookmark-card__favicon h-3.5 w-3.5 rounded-xs shrink-0" onerror="this.style.display='none'" />
+                  <span class="gh-bookmark-card__domain truncate">treg.to</span>
                 </div>
-              
-              <div class="p-4 flex flex-col gap-1.5 min-w-0 shrink-0">
-                <div class="flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
-                  <img src="https://treg.to/logos/jev.png" alt="" class="h-4 w-4 rounded-sm" />
-                  <span class="truncate">treg.to</span>
-                </div>
-                <div class="font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                <div class="gh-bookmark-card__title font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
                   Local Business API for agents: Google Maps leads, contacts, reviews and ads | treg.to
                 </div>
-                <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Your agent finds every local business in a city, filters to the ones worth calling, and researches each: phone, socials, reviews, live ads and Google Maps rank. About $0.08 a business. Pay per call, no plan.</p>
-                <div class="text-[11px] text-[var(--text-dim)] font-mono mt-1 truncate">https://treg.to/local-business#pricing</div>
+                <p class="gh-bookmark-card__desc text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Your agent finds every local business in a city, filters to the ones worth calling, and researches each: phone, socials, reviews, live ads and Google Maps rank. About $0.08 a business. Pay per call, no plan.</p>
+                <div class="gh-bookmark-card__url text-[11px] text-[var(--text-dim)] font-mono truncate">https://treg.to/local-business#pricing</div>
               </div>
             </a>
           </div>
 </div>
 <div class="min-w-0 flex flex-col space-y-2">
-<div style="width:148px;max-width:100%;height:152px;" class="my-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
-            <a href="https://skiper-ui.com/components?source=free" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 no-underline text-inherit">
-              
-                <div class="w-full flex-1 min-h-[120px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)]">
-                  <img src="https://skiper-ui.com/og-comp.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+<div style="width:148px;max-width:100%;height:152px;" class="gh-bookmark-card my-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
+            <a href="https://skiper-ui.com/components?source=free" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 min-h-0 h-full no-underline text-inherit">
+              <div class="gh-bookmark-card__media w-full flex-1 min-h-[60px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)] relative">
+                
+                  <img src="https://skiper-ui.com/og-comp.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+                  <div style="display:none" class="w-full h-full items-center justify-center text-[var(--text-muted)]"><i data-lucide="link-2" class="h-5 w-5 opacity-60"></i></div>
+                
+              </div>
+              <div class="gh-bookmark-card__body flex flex-col gap-1 min-w-0 shrink-0">
+                <div class="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] min-w-0">
+                  <img src="https://skiper-ui.com/favicon.ico" alt="" class="gh-bookmark-card__favicon h-3.5 w-3.5 rounded-xs shrink-0" onerror="this.style.display='none'" />
+                  <span class="gh-bookmark-card__domain truncate">skiper-ui.com</span>
                 </div>
-              
-              <div class="p-4 flex flex-col gap-1.5 min-w-0 shrink-0">
-                <div class="flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
-                  <img src="https://skiper-ui.com/favicon.ico" alt="" class="h-4 w-4 rounded-sm" />
-                  <span class="truncate">skiper-ui.com</span>
-                </div>
-                <div class="font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                <div class="gh-bookmark-card__title font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
                   Components | Skiper UI
                 </div>
-                <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Browse our collection of 73+ premium shadcn compatible components free and paid. Filter by category, tier, and search for the perfect component for your Next.js project.</p>
-                <div class="text-[11px] text-[var(--text-dim)] font-mono mt-1 truncate">https://skiper-ui.com/components?source=free</div>
+                <p class="gh-bookmark-card__desc text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Browse our collection of 73+ premium shadcn compatible components free and paid. Filter by category, tier, and search for the perfect component for your Next.js project.</p>
+                <div class="gh-bookmark-card__url text-[11px] text-[var(--text-dim)] font-mono truncate">https://skiper-ui.com/components?source=free</div>
               </div>
             </a>
           </div>
 </div>
 <div class="min-w-0 flex flex-col space-y-2">
-<div style="width:135px;max-width:100%;height:155px;" class="my-5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
-            <a href="https://www.raylight.app/pricing" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 no-underline text-inherit">
-              
-                <div class="w-full flex-1 min-h-[120px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)]">
-                  <img src="https://www.raylight.app/timeline-og-image.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+<div style="width:135px;max-width:100%;height:155px;" class="gh-bookmark-card my-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-indigo-500/40 hover:bg-[var(--bg-accent)]/50 transition-all overflow-hidden group shadow-xs flex flex-col">
+            <a href="https://www.raylight.app/pricing" target="_blank" rel="noopener noreferrer" class="flex flex-col flex-1 min-h-0 h-full no-underline text-inherit">
+              <div class="gh-bookmark-card__media w-full flex-1 min-h-[60px] bg-[var(--bg-muted)] overflow-hidden border-b border-[var(--border-color)] relative">
+                
+                  <img src="https://www.raylight.app/timeline-og-image.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" />
+                  <div style="display:none" class="w-full h-full items-center justify-center text-[var(--text-muted)]"><i data-lucide="link-2" class="h-5 w-5 opacity-60"></i></div>
+                
+              </div>
+              <div class="gh-bookmark-card__body flex flex-col gap-1 min-w-0 shrink-0">
+                <div class="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] min-w-0">
+                  <img src="https://www.raylight.app/favicon.ico" alt="" class="gh-bookmark-card__favicon h-3.5 w-3.5 rounded-xs shrink-0" onerror="this.style.display='none'" />
+                  <span class="gh-bookmark-card__domain truncate">raylight.app</span>
                 </div>
-              
-              <div class="p-4 flex flex-col gap-1.5 min-w-0 shrink-0">
-                <div class="flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
-                  <img src="https://www.raylight.app/favicon.ico" alt="" class="h-4 w-4 rounded-sm" />
-                  <span class="truncate">raylight.app</span>
-                </div>
-                <div class="font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                <div class="gh-bookmark-card__title font-semibold text-sm text-[var(--text-main)] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
                   Pricing | Raylight
                 </div>
-                <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Raylight pricing: use it free forever with unlimited projects and video length. Hobby removes the badge and unlocks 4K, Pro scales up the AI agent and adds embeds, and Max runs the studio at AI scale. From $12 a month. Team and Business plans for marketing teams, businesses and agencies, with free unlimited viewers.</p>
-                <div class="text-[11px] text-[var(--text-dim)] font-mono mt-1 truncate">https://www.raylight.app/pricing</div>
+                <p class="gh-bookmark-card__desc text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">Raylight pricing: use it free forever with unlimited projects and video length. Hobby removes the badge and unlocks 4K, Pro scales up the AI agent and adds embeds, and Max runs the studio at AI scale. From $12 a month. Team and Business plans for marketing teams, businesses and agencies, with free unlimited viewers.</p>
+                <div class="gh-bookmark-card__url text-[11px] text-[var(--text-dim)] font-mono truncate">https://www.raylight.app/pricing</div>
               </div>
             </a>
           </div>
 </div>
 </div>
-<div class="h-2"></div>
+<p class="leading-relaxed my-3 text-[var(--text-main)] ">Right away to start in the middle of the East.</p>
+<p class="leading-relaxed my-2 text-[var(--text-main)]">hiii</p>
 <div class="h-2"></div>
 <h2 id="heading-8-execution-tracker" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group flex items-center gap-2 ">
           <span>Execution Tracker</span>
