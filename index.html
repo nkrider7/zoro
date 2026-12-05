@@ -478,36 +478,6 @@
 
     <!-- Floating Notion-Style Table of Contents (Right Edge Indicator & Hover Outline) -->
     
-      <div id="floating-toc-root" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-row-reverse items-center select-none group pointer-events-auto">
-        <!-- 1. Sleek Vertical Dashes Indicator (Right edge) -->
-        <div id="floating-toc-dashes" class="flex flex-col items-end gap-1.5 py-2 px-1.5 cursor-pointer rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Table of contents" onclick="toggleFloatingToc()">
-          <div data-toc-dash="heading-0-the-wel-thing" onclick="event.stopPropagation(); scrollToHeading('heading-0-the-wel-thing')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-1-overview" onclick="event.stopPropagation(); scrollToHeading('heading-1-overview')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
-        </div>
-
-        <!-- 2. Notion-style Expanded Outline Card -->
-        <div id="floating-toc-card" class="mr-2 hidden flex-col rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)]/95 backdrop-blur-md shadow-2xl p-2.5 min-w-[220px] max-w-[300px] max-h-[65vh] overflow-hidden transition-all duration-200 origin-right">
-          <div class="flex items-center justify-between px-2 py-1 mb-1 border-b border-[var(--border-color)] text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider">
-            <span>Table of Contents</span>
-            <button id="floating-toc-pin" type="button" onclick="togglePinFloatingToc(event)" class="inline-flex h-5 w-5 items-center justify-center rounded text-[var(--text-muted)] hover:bg-[var(--bg-accent)] hover:text-[var(--text-main)] cursor-pointer" title="Pin open">
-              <i data-lucide="pin" class="h-3 w-3"></i>
-            </button>
-          </div>
-          <div id="floating-toc-list" class="flex-1 overflow-y-auto space-y-0.5 py-0.5 max-h-[50vh] pr-1">
-            
-              <button data-toc-id="heading-0-the-wel-thing" onclick="scrollToHeading('heading-0-the-wel-thing')" class="w-full text-left rounded-md px-2 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-all cursor-pointer truncate flex items-center gap-1.5 font-medium text-[var(--text-main)]">
-                <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-neutral-400/40 transition-all toc-bullet"></span>
-                <span class="truncate">The wel thing</span>
-              </button>
-            
-              <button data-toc-id="heading-1-overview" onclick="scrollToHeading('heading-1-overview')" class="w-full text-left rounded-md px-2 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-all cursor-pointer truncate flex items-center gap-1.5 pl-4">
-                <span class="h-1.5 w-1.5 rounded-full shrink-0 bg-neutral-400/40 transition-all toc-bullet"></span>
-                <span class="truncate">Overview</span>
-              </button>
-            
-          </div>
-        </div>
-      </div>
-    
 
     <!-- Note Cover Banner -->
     
@@ -542,15 +512,17 @@
 
       <!-- Article Body -->
       <article class="space-y-2 text-[var(--text-main)] text-sm sm:text-base leading-relaxed">
-        <h1 id="heading-0-the-wel-thing" class="text-2xl sm:text-3xl font-bold mt-8 mb-4 tracking-tight text-[var(--text-main)] group flex items-center gap-2 ">
-          <span>The wel thing</span>
-          <a href="#heading-0-the-wel-thing" class="opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
-            <i data-lucide="hash" class="h-4 w-4 inline"></i>
-          </a>
-        </h1>
-<h2 id="heading-1-overview" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group flex items-center gap-2 ">
+        <p class="leading-relaxed my-3 text-[var(--text-main)] text-center"><a href="https://www.linkedin.com/in/narendra-nishad/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2 py-0.5 mx-0.5 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-accent)] text-[var(--text-main)] border border-[var(--border-color)] text-xs font-medium transition-colors no-underline align-middle">
+          <img src="https://www.google.com/s2/favicons?domain=linkedin.com&amp;sz=64" alt="" class="h-3.5 w-3.5 rounded-xs shrink-0" />
+          <span>linkedin.com</span>
+        </a><a href="https://www.instagram.com/p/Dgc83DOyMjP/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2 py-0.5 mx-0.5 rounded-md bg-[var(--bg-card)] hover:bg-[var(--bg-accent)] text-[var(--text-main)] border border-[var(--border-color)] text-xs font-medium transition-colors no-underline align-middle">
+          <img src="https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp" alt="" class="h-3.5 w-3.5 rounded-xs shrink-0" />
+          <span>instagram.com</span>
+        </a></p>
+<div class="h-2"></div>
+<h2 id="heading-2-overview" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group flex items-center gap-2 ">
           <span>Overview</span>
-          <a href="#heading-1-overview" class="opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+          <a href="#heading-2-overview" class="opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
