@@ -537,14 +537,14 @@
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
-              7
+              8
             </span>
           </div>
 
           <!-- Main Document Item -->
           <a href="../index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
             <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-              <i data-lucide="file-text" class="h-3.5 w-3.5 opacity-70"></i>
+              <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
             </div>
             <span class="truncate">Student Dashboard</span>
           </a>
@@ -585,6 +585,13 @@
                     💰
                   </div>
                   <span class="truncate">Student Finance</span>
+                </a>
+              
+                <a href="../pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline bg-[var(--bg-accent)] font-semibold text-[var(--text-main)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    🧠
+                  </div>
+                  <span class="truncate">Knowledge Library</span>
                 </a>
               
                 <a href="../pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
@@ -826,10 +833,19 @@
     });
     updateSidebar();
 
-    const sidebarSearchIndex = [{"id":"current","title":"Knowledge Library","href":"#","text":"Knowledge Vault & Class Notes Centralized repository of lecture notes, research literature summaries, and quick-reference formula cheatsheets."},{"id":"d5b47b5a-64ee-4366-b6a3-dddb446118eb","title":"Student Dashboard","href":"../index.html","text":""},{"id":"016b5b5e-1fa0-4f06-bd4e-46b761874b18","title":"Academic Hub","href":"../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html","text":"Academic Hub & Coursework Manage all your registered subjects, faculty information, credit tracking, and syllabus progress in one centralized dashboard. Registered Courses & Faculty Directory Weekly Lecture & Lab Timetable • Monday & Wednesday: CS 201 (10:00 - 11:30 AM), MATH 240 (02:00 - 03:30 PM) • Tuesday & Thursday: ECON 101 (09:00 - 10:30 AM), PHYS 150 (01:00 - 02:30 PM) • Friday: Physics Lab Section B (09:00 AM - 12:00 PM) New page"},{"id":"e899d826-f4fa-4055-afae-f872881ca444","title":"Project Hub","href":"../pages/e899d826-f4fa-4055-afae-f872881ca444.html","text":"Project Hub & Group Work Deliver team projects, capstone deliverables, and term research papers on time with structured milestones and Kanban boards."},{"id":"b3bb7b72-12a8-451d-a830-eb26692c1029","title":"Exam Center","href":"../pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html","text":"Exam Center & Countdown Track upcoming test dates, grade weights, and execute a high-performance 3-stage revision cycle (1st pass, active recall, mock exam). 3-Stage Exam Strategy 1. Stage 1 (14 Days Prior): Summarize key concepts, formulas, and build cheatsheets. 2. Stage 2 (7 Days Prior): Active recall using flashcards and past homework problems. 3. Stage 3 (48 Hours Prior): Timed practice tests in exam conditions. Review incorrect answers."},{"id":"7d75795f-0a75-4c4d-96b5-d86f6de4e7bc","title":"Career & Growth","href":"../pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html","text":"Career, Internships & Growth Build a roadmap toward graduation, summer internships, industry certifications, and software engineering / business portfolio projects. Summer 2027 Internship Targets • Target Roles: Software Engineering Intern, Quantitative Analyst, Product Management Intern • Key Assets: Clean GitHub portfolio, polished 1-page LaTeX resume, 50 LeetCode Mediums • Application Window: August - November (Early hiring cycle)"},{"id":"be613593-4e79-4b3c-925b-f8200b4211d9","title":"Student Finance","href":"../pages/be613593-4e79-4b3c-925b-f8200b4211d9.html","text":"Student Finance & Budget Tracker Track semester expenses, textbook fees, food budgets, and view category breakdowns with live chart visuals and total spend calculations. 📊 Expense Ledger & Category Breakdown (Graph View) Monthly Spending Guidelines • Fixed Housing (Rent & Shared Utilities): $650 / month • Meal Plan & Groceries: $300 / month • Textbooks & Academic Supplies: $80 / month • Tech & Subscriptions: $20 / month • Leisure & Activities: $100 / month • Monthly Savings Target: $100 / month"},{"id":"f4c6cb1f-b1d3-4823-b878-f6b92047a1ac","title":"Personal Productivity","href":"../pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html","text":"Personal Productivity & Routine Maintain a sustainable, disciplined lifestyle. Combine deep focus sessions with wellness, fitness, and daily habit tracking."}];
+    function clientEscapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const sidebarSearchIndex = [{"id":"d5b47b5a-64ee-4366-b6a3-dddb446118eb","title":"Student Dashboard","href":"../index.html","text":"Write a code in the single line of code.Student Command Center \"Success is the sum of small efforts, repeated day in and day out.\" — Robert Collier Welcome to your all-in-one Academic & Productivity OS. Use the quick hubs below to navigate between your semester courses, upcoming exam preparations, active coursework, finances, and daily habits. Workspace Navigation Hubs Academic Hub — Courses, syllabus outlines, faculty directory, and class notes Gallery view Gallery view New page New page 2 Exam Center — Exam countdowns, 3-stage revision cycles, and practice tests Project Hub — Term papers, team collaborations, and milestone roadmaps Personal Productivity — Daily planner, study habit streaks, and goal trackers Knowledge Library — Concept repositories, flashcards, and reading summaries Student Finance — Monthly budget, expense graph views, and total spend calculation Career & Growth — Internship pipeline, resume assets, and skill certifications Today's Tasks & Urgent Priorities Upcoming Exams & Assessments Coursework & Assignment Pipeline Daily Habits & Study Streak Executive Summary Student Dashboard — SoulSpace Student Pro aapka all-in-one Academic & Productivity Command Center hai. Yeh aapki course management, exam preparation, term projects, personal finance tracking, aur career readiness ko ek single launchpad me integrate karta hai. Key Takeaways Academic & Exam Prep: Class notes, syllabus outlines, countdown timers, aur structured 3-stage revision cycles ke liye organized space milta hai. Project & Task Management: Active term papers, team collaborations, urgent priorities, aur assignment deadlines ko easily track karta hai. Personal & Financial Growth: Daily habit/streak trackers, study planners, monthly budget tracking, aur expense analytics included hain. Career Development: Internship applications track karne, resume building, aur skill certifications ke liye dedicated pipelines provide karta hai. document.querySelectorAll('[aria-label=\"Page icon preview\"]').forEach((el, i) => console.log(i, el.getAttribute('style'), el.querySelector('svg')?.getAttribute('style'), getComputedStyle(el).backgroundColor));"},{"id":"016b5b5e-1fa0-4f06-bd4e-46b761874b18","title":"Academic Hub","href":"../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html","text":"Academic Hub & Coursework Manage all your registered subjects, faculty information, credit tracking, and syllabus progress in one centralized dashboard. Registered Courses & Faculty Directory Weekly Lecture & Lab Timetable • Monday & Wednesday: CS 201 (10:00 - 11:30 AM), MATH 240 (02:00 - 03:30 PM) • Tuesday & Thursday: ECON 101 (09:00 - 10:30 AM), PHYS 150 (01:00 - 02:30 PM) • Friday: Physics Lab Section B (09:00 AM - 12:00 PM) New page"},{"id":"e899d826-f4fa-4055-afae-f872881ca444","title":"Project Hub","href":"../pages/e899d826-f4fa-4055-afae-f872881ca444.html","text":"Project Hub & Group Work Deliver team projects, capstone deliverables, and term research papers on time with structured milestones and Kanban boards."},{"id":"b3bb7b72-12a8-451d-a830-eb26692c1029","title":"Exam Center","href":"../pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html","text":"Exam Center & Countdown Track upcoming test dates, grade weights, and execute a high-performance 3-stage revision cycle (1st pass, active recall, mock exam). 3-Stage Exam Strategy 1. Stage 1 (14 Days Prior): Summarize key concepts, formulas, and build cheatsheets. 2. Stage 2 (7 Days Prior): Active recall using flashcards and past homework problems. 3. Stage 3 (48 Hours Prior): Timed practice tests in exam conditions. Review incorrect answers."},{"id":"7d75795f-0a75-4c4d-96b5-d86f6de4e7bc","title":"Career & Growth","href":"../pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html","text":"Career, Internships & Growth Build a roadmap toward graduation, summer internships, industry certifications, and software engineering / business portfolio projects. Summer 2027 Internship Targets • Target Roles: Software Engineering Intern, Quantitative Analyst, Product Management Intern • Key Assets: Clean GitHub portfolio, polished 1-page LaTeX resume, 50 LeetCode Mediums • Application Window: August - November (Early hiring cycle)"},{"id":"be613593-4e79-4b3c-925b-f8200b4211d9","title":"Student Finance","href":"../pages/be613593-4e79-4b3c-925b-f8200b4211d9.html","text":"Student Finance & Budget Tracker Track semester expenses, textbook fees, food budgets, and view category breakdowns with live chart visuals and total spend calculations. 📊 Expense Ledger & Category Breakdown (Graph View) Monthly Spending Guidelines • Fixed Housing (Rent & Shared Utilities): $650 / month • Meal Plan & Groceries: $300 / month • Textbooks & Academic Supplies: $80 / month • Tech & Subscriptions: $20 / month • Leisure & Activities: $100 / month • Monthly Savings Target: $100 / month"},{"id":"dc3306c0-28a3-4e20-868e-ce8b2aa1b26e","title":"Knowledge Library","href":"../pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html","text":"Knowledge Vault & Class Notes Centralized repository of lecture notes, research literature summaries, and quick-reference formula cheatsheets."},{"id":"f4c6cb1f-b1d3-4823-b878-f6b92047a1ac","title":"Personal Productivity","href":"../pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html","text":"Personal Productivity & Routine Maintain a sustainable, disciplined lifestyle. Combine deep focus sessions with wellness, fitness, and daily habit tracking."}];
 
     function highlightMatchText(text, query) {
-      if (!query) return escapeHtml(text);
+      if (!query) return clientEscapeHtml(text);
       const lowerText = text.toLowerCase();
       const lowerQ = query.toLowerCase();
       let out = '';
@@ -837,11 +853,11 @@
       while (true) {
         const idx = lowerText.indexOf(lowerQ, pos);
         if (idx === -1) {
-          out += escapeHtml(text.slice(pos));
+          out += clientEscapeHtml(text.slice(pos));
           break;
         }
-        out += escapeHtml(text.slice(pos, idx));
-        out += '<mark class="rounded bg-indigo-500/25 px-0.5 text-[var(--text-main)]">' + escapeHtml(text.slice(idx, idx + query.length)) + '</mark>';
+        out += clientEscapeHtml(text.slice(pos, idx));
+        out += '<mark class="rounded bg-indigo-500/25 px-0.5 text-[var(--text-main)]">' + clientEscapeHtml(text.slice(idx, idx + query.length)) + '</mark>';
         pos = idx + query.length;
       }
       return out;
@@ -891,11 +907,25 @@
       }
 
       resultsEl.innerHTML = matches.map(({ item, snippet }) => {
-        return '<a href="' + escapeHtml(item.href) + '" onclick="closeSidebarOnMobile()" class="block rounded-lg px-2.5 py-2 hover:bg-[var(--bg-accent)] transition-colors no-underline">' +
+        return '<a href="' + clientEscapeHtml(item.href) + '" onclick="closeSidebarOnMobile()" class="block rounded-lg px-2.5 py-2 hover:bg-[var(--bg-accent)] transition-colors no-underline">' +
           '<div class="text-[13px] font-medium text-[var(--text-main)] truncate">' + highlightMatchText(item.title || 'Untitled', q) + '</div>' +
           (snippet ? '<div class="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)] line-clamp-2">' + highlightMatchText(snippet, q) + '</div>' : '') +
         '</a>';
       }).join('');
+    }
+
+    // Intercept internal .html links when rendered inside SoulSpace Pages Preview iframe (srcdoc)
+    if (window.parent !== window && window.location.protocol === 'about:') {
+      document.addEventListener('click', function(e) {
+        const anchor = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!anchor) return;
+        const href = anchor.getAttribute('href') || '';
+        if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(href)) return;
+        if (href.includes('.html')) {
+          e.preventDefault();
+          window.parent.postMessage({ type: 'soulspace:ghpreview-navigate', href: href }, '*');
+        }
+      });
     }
 
     // Floating Table of Contents Hover, Pin, and Interaction
