@@ -418,21 +418,56 @@
       color: #818cf8 !important;
       background-color: rgba(129, 140, 248, 0.15) !important;
     }
+    #guest-sidebar {
+      position: fixed;
+      inset: 0.75rem auto 0.75rem 0.75rem;
+      width: min(15.25rem, calc(100vw - 1.5rem));
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(calc(-100% - 0.75rem));
+      transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, visibility 300ms;
+    }
+    #guest-sidebar-shell[data-open="true"] #guest-sidebar {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+    @media (min-width: 768px) {
+      #guest-sidebar-shell {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        width: 16.5rem;
+        overflow: hidden;
+        transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #guest-sidebar-shell[data-open="false"] { width: 0; }
+      #guest-sidebar { position: absolute; }
+      #guest-sidebar-shell:not([data-open="false"]) #guest-sidebar {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #guest-sidebar, #guest-sidebar-shell, #sidebar-backdrop { transition: none; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex antialiased transition-colors duration-150 overflow-x-hidden font-sans relative">
 
   <!-- Mobile Backdrop Overlay -->
   
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200 hidden opacity-0 pointer-events-none md:hidden"></div>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200 opacity-0 pointer-events-none md:hidden"></div>
   
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <div id="guest-sidebar-shell" class="shrink-0 md:z-30">
+    <aside id="guest-sidebar" aria-label="Page navigation" class="z-50 flex flex-col overflow-hidden rounded-2xl bg-[var(--bg-sidebar)] shadow-lg ring-1 ring-[var(--border-color)] select-none md:shadow-sm">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
-      <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
+      <div class="flex h-[3.25rem] shrink-0 items-center justify-between px-3">
         <div class="flex items-center gap-2 min-w-0">
           <a href="https://www.soularise.space/" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-accent)] transition-colors" title="Soul Space">
             <span class="pointer-events-none flex items-center justify-center">
@@ -465,7 +500,7 @@
             </span>
           </a>
           
-            <span class="text-xs font-semibold tracking-tight text-[var(--text-main)] truncate">Soul Space</span>
+            <span class="text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Soul Space</span>
           
         </div>
         <button onclick="toggleSidebar()" class="h-7 w-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Collapse sidebar">
@@ -473,6 +508,7 @@
         </button>
       </div>
 
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5">
       
 
       <!-- Minimal Document Item (when no subpages exist) -->
@@ -480,7 +516,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 space-y-1">
+        <div class="space-y-1.5 pb-2 pt-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -489,7 +525,7 @@
           </div>
 
           <!-- Main Document Item -->
-          <a href="index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors truncate no-underline bg-[var(--bg-card)] font-semibold text-[var(--text-main)] shadow-xs border border-[var(--border-color)]">
+          <a href="index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline bg-[var(--bg-accent)] font-semibold text-[var(--text-main)]">
             <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
               <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
             </div>
@@ -497,51 +533,51 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 space-y-0.5">
+          <div class="ml-2 pl-1 space-y-0.5 mt-1">
             
-                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
-                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-                    📄
-                  </div>
-                  <span class="truncate">Academic Hub</span>
-                </a>
-              
-                <a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
-                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-                    <i data-lucide="CornerDownLeft" class="h-3.5 w-3.5 shrink-0"></i>
-                  </div>
-                  <span class="truncate">Exam Center</span>
-                </a>
-              
-                <a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                <a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
                     <i data-lucide="Croissant" class="h-3.5 w-3.5 shrink-0"></i>
                   </div>
                   <span class="truncate">Project Hub</span>
                 </a>
               
-                <a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    📄
+                  </div>
+                  <span class="truncate">Academic Hub</span>
+                </a>
+              
+                <a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="CornerDownLeft" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Exam Center</span>
+                </a>
+              
+                <a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
                     💼
                   </div>
                   <span class="truncate">Career &amp; Growth</span>
                 </a>
               
-                <a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                <a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
                     💰
                   </div>
                   <span class="truncate">Student Finance</span>
                 </a>
               
-                <a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                <a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
                     🧠
                   </div>
                   <span class="truncate">Knowledge Library</span>
                 </a>
               
-                <a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                <a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
                     🎯
                   </div>
@@ -553,12 +589,14 @@
       
 
       <!-- Table of Contents (or Database Table Content) -->
-      <div class="flex-1 overflow-y-auto px-2 py-3 space-y-1">
+      <div class="px-1 py-3 space-y-1">
         
       </div>
 
+      </div>
+
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-2.5 pb-2.5 pt-2 flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -590,13 +628,14 @@
           </span>
           <span class="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text-main)] truncate">Made with SoulSpace</span>
         </a>
-        <button onclick="toggleTheme()" class="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-accent)] flex items-center justify-center text-xs transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Toggle theme">
+        <button onclick="toggleTheme()" class="h-8 w-8 shrink-0 rounded-lg hover:bg-[var(--bg-accent)] flex items-center justify-center text-xs transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Toggle theme">
           <span class="theme-icon-container">
             <i data-lucide="moon" class="h-4 w-4"></i>
           </span>
         </button>
       </div>
     </aside>
+    </div>
   
 
   <!-- Main Canvas Area -->
@@ -607,7 +646,7 @@
       <!-- Left: Sidebar Toggle or Brand Logo -->
       <div class="flex items-center gap-2 min-w-0 justify-self-start">
         
-          <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
+          <button id="sidebar-toggle-btn" aria-controls="guest-sidebar" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
             <i data-lucide="panel-left-open" class="h-4 w-4"></i>
           </button>
         
@@ -642,7 +681,7 @@
 
     <!-- Floating Notion-Style Table of Contents (Right Edge Indicator & Hover Outline) -->
     
-      <div id="floating-toc-root" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-row-reverse items-center select-none group pointer-events-auto">
+      <div id="floating-toc-root" class="fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 z-30 flex flex-row-reverse items-end select-none group pointer-events-auto">
         <!-- 1. Sleek Vertical Dashes Indicator (Right edge) -->
         <div id="floating-toc-dashes" class="flex flex-col items-end gap-1.5 py-2 px-1.5 cursor-pointer rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Table of contents" onclick="toggleFloatingToc()">
           <div data-toc-dash="heading-0-write-a-code-in-the-single-line-of-code-student-command-center" onclick="event.stopPropagation(); scrollToHeading('heading-0-write-a-code-in-the-single-line-of-code-student-command-center')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-3-workspace-navigation-hubs" onclick="event.stopPropagation(); scrollToHeading('heading-3-workspace-navigation-hubs')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-14-today-s-tasks-urgent-priorities" onclick="event.stopPropagation(); scrollToHeading('heading-14-today-s-tasks-urgent-priorities')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-15-upcoming-exams-assessments" onclick="event.stopPropagation(); scrollToHeading('heading-15-upcoming-exams-assessments')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-17-coursework-assignment-pipeline" onclick="event.stopPropagation(); scrollToHeading('heading-17-coursework-assignment-pipeline')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-18-daily-habits-study-streak" onclick="event.stopPropagation(); scrollToHeading('heading-18-daily-habits-study-streak')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-20-executive-summary" onclick="event.stopPropagation(); scrollToHeading('heading-20-executive-summary')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-22-key-takeaways" onclick="event.stopPropagation(); scrollToHeading('heading-22-key-takeaways')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-2 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
@@ -732,8 +771,8 @@
             </div>
             <div class="relative">
               <div id="subpages-carousel-4" class="subpages-carousel-track flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1.5">
-                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1792312516/Sunlit_Wind_Turbines_Over_Rolling_Meadows.webp" alt="" class="h-full w-full transition-transform duration-300 group-hover:scale-105 object-contain bg-[var(--bg-muted)]/15" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%;" /></div>
+                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1792312516/Sunlit_Wind_Turbines_Over_Rolling_Meadows.webp" alt="" class="h-full w-full transition-transform duration-300 group-hover:scale-105 object-cover" style="object-position:50% 50%;transform:scale(1);transform-origin:50% 50%;" /></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="shrink-0 flex items-center justify-center text-sm"><i data-lucide="file-text" class="h-4 w-4 text-[var(--text-muted)] shrink-0"></i></span>
@@ -741,8 +780,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="corner-down-left" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -752,8 +791,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
+            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="croissant" class="h-7 w-7 shrink-0" style="color:#6700C7"></i></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -763,8 +802,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
+            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🎯</span></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -774,8 +813,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🧠</span></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -785,8 +824,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💰</span></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -796,8 +835,8 @@
                 </div>
                 
               </div>
-            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💼</span></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -807,8 +846,8 @@
                 </div>
                 
               </div>
-            </a><a href="https://img.shields.io/badge/:badgeContent" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="https://img.shields.io/badge/:badgeContent" target="_blank" rel="noopener noreferrer" style="width:204px;min-width:204px;" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden" style="height:126px;"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="moon" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
               <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
@@ -932,53 +971,41 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
     let sidebarOpenMobile = false;
     let sidebarOpenDesktop = true;
 
-    function toggleSidebar() {
+    const desktopSidebarMedia = window.matchMedia('(min-width: 768px)');
+
+    function updateSidebar() {
+      const shell = document.getElementById('guest-sidebar-shell');
       const sidebar = document.getElementById('guest-sidebar');
+      if (!shell || !sidebar) return;
+
+      const isDesktop = desktopSidebarMedia.matches;
+      const open = isDesktop ? sidebarOpenDesktop : sidebarOpenMobile;
+      shell.dataset.open = String(open);
+      sidebar.inert = !open;
+      document.getElementById('sidebar-toggle-btn')?.setAttribute('aria-expanded', String(open));
+
       const backdrop = document.getElementById('sidebar-backdrop');
-      if (!sidebar) return;
+      const drawerOpen = !isDesktop && open;
+      backdrop?.classList.toggle('opacity-0', !drawerOpen);
+      backdrop?.classList.toggle('pointer-events-none', !drawerOpen);
+      document.body.classList.toggle('overflow-hidden', drawerOpen);
+    }
 
-      const isMobile = window.innerWidth < 768;
-
-      if (isMobile) {
-        sidebarOpenMobile = !sidebarOpenMobile;
-        if (sidebarOpenMobile) {
-          sidebar.classList.remove('-translate-x-full');
-          sidebar.classList.add('translate-x-0');
-          if (backdrop) {
-            backdrop.classList.remove('hidden');
-            requestAnimationFrame(() => {
-              backdrop.classList.remove('opacity-0', 'pointer-events-none');
-              backdrop.classList.add('opacity-100', 'pointer-events-auto');
-            });
-          }
-          document.body.classList.add('overflow-hidden');
-        } else {
-          sidebar.classList.add('-translate-x-full');
-          sidebar.classList.remove('translate-x-0');
-          if (backdrop) {
-            backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-            backdrop.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-              if (!sidebarOpenMobile) backdrop.classList.add('hidden');
-            }, 200);
-          }
-          document.body.classList.remove('overflow-hidden');
-        }
-      } else {
-        sidebarOpenDesktop = !sidebarOpenDesktop;
-        if (sidebarOpenDesktop) {
-          sidebar.classList.remove('md:hidden');
-        } else {
-          sidebar.classList.add('md:hidden');
-        }
-      }
+    function toggleSidebar() {
+      if (desktopSidebarMedia.matches) sidebarOpenDesktop = !sidebarOpenDesktop;
+      else sidebarOpenMobile = !sidebarOpenMobile;
+      updateSidebar();
     }
 
     function closeSidebarOnMobile() {
-      if (window.innerWidth < 768 && sidebarOpenMobile) {
-        toggleSidebar();
-      }
+      if (!desktopSidebarMedia.matches && sidebarOpenMobile) toggleSidebar();
     }
+
+    desktopSidebarMedia.addEventListener('change', () => {
+      sidebarOpenMobile = false;
+      updateSidebar();
+    });
+    updateSidebar();
 
     // Floating Table of Contents Hover, Pin, and Interaction
     let floatingTocPinned = false;
@@ -1357,7 +1384,8 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
     function renderSingleDatabase(targetContainer, db) {
       if (!targetContainer || !db || !db.properties || !db.rows) return;
 
-      let currentView = (db.views && db.views[0]?.layout === 'gallery') ? 'gallery' : 'table';
+      const initialLayout = db.views && db.views[0] && db.views[0].layout;
+      let currentView = (initialLayout === 'board' || initialLayout === 'list') ? initialLayout : 'table';
       let search = '';
 
       function getOptionConfig(prop, val) {
@@ -1461,25 +1489,71 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
 
           h += '<div class="flex rounded-lg border border-[var(--border-color)] overflow-hidden text-[11px] bg-[var(--bg-card)] p-0.5 shadow-2xs">';
           h += '<button id="btn-table-' + db.id + '" class="px-2.5 py-1 rounded-md flex items-center gap-1 cursor-pointer transition-colors ' + (currentView === 'table' ? 'bg-[var(--bg-accent)] font-semibold text-[var(--text-main)] shadow-2xs' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]') + '"><i data-lucide="table" class="h-3 w-3"></i> Table</button>';
-          h += '<button id="btn-gallery-' + db.id + '" class="px-2.5 py-1 rounded-md flex items-center gap-1 cursor-pointer transition-colors ' + (currentView === 'gallery' ? 'bg-[var(--bg-accent)] font-semibold text-[var(--text-main)] shadow-2xs' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]') + '"><i data-lucide="layout-grid" class="h-3 w-3"></i> Gallery</button>';
+          h += '<button id="btn-board-' + db.id + '" class="px-2.5 py-1 rounded-md flex items-center gap-1 cursor-pointer transition-colors ' + (currentView === 'board' ? 'bg-[var(--bg-accent)] font-semibold text-[var(--text-main)] shadow-2xs' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]') + '"><i data-lucide="kanban" class="h-3 w-3"></i> Board</button>';
+          h += '<button id="btn-list-' + db.id + '" class="px-2.5 py-1 rounded-md flex items-center gap-1 cursor-pointer transition-colors ' + (currentView === 'list' ? 'bg-[var(--bg-accent)] font-semibold text-[var(--text-main)] shadow-2xs' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]') + '"><i data-lucide="list" class="h-3 w-3"></i> List</button>';
           h += '</div></div>';
         }
         h += '</div>';
 
-        if (currentView === 'gallery') {
-          h += '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">';
-          rows.forEach(r => {
-            h += '<div class="p-3.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-xs hover:border-indigo-500/40 transition-colors space-y-2.5">';
-            (db.properties || []).forEach((p, idx) => {
-              const val = r.values?.[p.id];
-              const propIcon = PROP_ICONS[p.type] || 'circle';
-              if (idx === 0) {
-                h += '<div class="font-semibold text-xs text-[var(--text-main)] truncate flex items-center gap-1.5"><i data-lucide="file-text" class="h-3.5 w-3.5 text-[var(--text-muted)] shrink-0"></i> <span>' + escapeHtml(r.title || val || 'Untitled') + '</span></div>';
-              } else if (val !== undefined && val !== null && val !== '') {
-                h += '<div class="text-[11px] flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-1.5"><span class="text-[var(--text-muted)] flex items-center gap-1 shrink-0"><i data-lucide="' + propIcon + '" class="h-3 w-3 opacity-60"></i>' + escapeHtml(p.name) + ':</span><span class="truncate">' + formatCellValue(p, val) + '</span></div>';
+        if (currentView === 'board') {
+          const primaryView = (db.views && db.views[0]) || {};
+          const groupProp = (db.properties || []).find(p => p.id === primaryView.groupBy)
+            || (db.properties || []).find(p => p.type === 'status' || p.type === 'select');
+          if (groupProp) {
+            const groups = new Map();
+            const opts = (groupProp.config && groupProp.config.options) || [];
+            opts.forEach(opt => groups.set(String(opt.id), { label: opt.name, items: [] }));
+            if (!groups.has('__none__')) groups.set('__none__', { label: 'No ' + (groupProp.name || 'Status'), items: [] });
+            rows.forEach(r => {
+              const rawVal = r.values ? r.values[groupProp.id] : null;
+              const key = rawVal !== undefined && rawVal !== null && rawVal !== '' ? String(rawVal) : '__none__';
+              if (!groups.has(key)) {
+                const matchedOpt = opts.find(o => o.name === key || o.id === key);
+                groups.set(key, { label: matchedOpt ? matchedOpt.name : key, items: [] });
               }
+              groups.get(key).items.push(r);
+            });
+            h += '<div class="p-4 flex gap-3 overflow-x-auto">';
+            groups.forEach((grp, key) => {
+              if (key === '__none__' && grp.items.length === 0) return;
+              h += '<div class="w-64 shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--bg-muted)]/20 p-2.5 space-y-2">';
+              h += '<div class="flex items-center justify-between px-1"><span class="text-xs font-semibold text-[var(--text-main)]">' + escapeHtml(grp.label) + '</span><span class="text-[11px] text-[var(--text-muted)]">' + grp.items.length + '</span></div>';
+              grp.items.forEach(r => {
+                h += '<div class="p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] shadow-2xs space-y-1.5">';
+                h += '<div class="font-medium text-xs text-[var(--text-main)] truncate">' + escapeHtml(r.title || 'Untitled') + '</div>';
+                (db.properties || []).slice(1, 4).forEach(p => {
+                  const val = r.values ? r.values[p.id] : null;
+                  if (p.id !== groupProp.id && val !== undefined && val !== null && val !== '') {
+                    h += '<div class="text-[11px] flex items-center justify-between gap-2"><span class="text-[var(--text-muted)] truncate">' + escapeHtml(p.name) + '</span><span class="truncate">' + formatCellValue(p, val) + '</span></div>';
+                  }
+                });
+                h += '</div>';
+              });
+              h += '</div>';
             });
             h += '</div>';
+          } else {
+            h += '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">';
+            rows.forEach(r => {
+              h += '<div class="p-3.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] shadow-xs space-y-2">';
+              h += '<div class="font-semibold text-xs text-[var(--text-main)] truncate">' + escapeHtml(r.title || 'Untitled') + '</div>';
+              h += '</div>';
+            });
+            h += '</div>';
+          }
+        } else if (currentView === 'list') {
+          h += '<div class="divide-y divide-[var(--border-color)]">';
+          rows.forEach(r => {
+            h += '<div class="px-4 py-2.5 flex items-center justify-between gap-4 hover:bg-[var(--bg-accent)]/30 transition-colors">';
+            h += '<span class="font-medium text-xs text-[var(--text-main)] truncate">' + escapeHtml(r.title || 'Untitled') + '</span>';
+            h += '<div class="flex items-center gap-2 shrink-0">';
+            (db.properties || []).slice(1, 4).forEach(p => {
+              const val = r.values ? r.values[p.id] : null;
+              if (val !== undefined && val !== null && val !== '') {
+                h += '<span class="text-[11px]">' + formatCellValue(p, val) + '</span>';
+              }
+            });
+            h += '</div></div>';
           });
           h += '</div>';
         } else {
@@ -1521,8 +1595,10 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
           sInput.oninput = (e) => { search = e.target.value; draw(); };
         }
 
-        const bGallery = document.getElementById('btn-gallery-' + db.id);
-        if (bGallery) bGallery.onclick = () => { currentView = 'gallery'; draw(); };
+        const bBoard = document.getElementById('btn-board-' + db.id);
+        if (bBoard) bBoard.onclick = () => { currentView = 'board'; draw(); };
+        const bList = document.getElementById('btn-list-' + db.id);
+        if (bList) bList.onclick = () => { currentView = 'list'; draw(); };
         const bTable = document.getElementById('btn-table-' + db.id);
         if (bTable) bTable.onclick = () => { currentView = 'table'; draw(); };
       }
