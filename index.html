@@ -715,77 +715,113 @@
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<div class="my-6 border-t border-[var(--border-color)] pt-4">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="text-[11px] uppercase font-semibold text-[var(--text-muted)] tracking-wider">Subpages</span>
-              <span class="rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">7</span>
+<div class="my-6">
+            <div class="flex items-center justify-between gap-2 pb-1 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs uppercase font-semibold text-[var(--text-muted)] tracking-wider truncate">Subpages</span>
+                <span class="border-l border-[var(--border-color)]/60 pl-2 text-[11px] font-medium tabular-nums text-[var(--text-muted)]">8</span>
+              </div>
+              <div class="flex items-center gap-1">
+                  <button type="button" data-carousel-prev="subpages-carousel-4" onclick="scrollSubpageCarousel('subpages-carousel-4', -1)" disabled class="subpages-carousel-btn flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/80 text-[var(--text-main)] transition-colors hover:bg-[var(--bg-accent)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" aria-label="Scroll subpages left">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="m15 18-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" data-carousel-next="subpages-carousel-4" onclick="scrollSubpageCarousel('subpages-carousel-4', 1)" class="subpages-carousel-btn flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/80 text-[var(--text-main)] transition-colors hover:bg-[var(--bg-accent)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer" aria-label="Scroll subpages right">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="m9 18 6-6-6-6"/></svg>
+                  </button>
+                </div>
             </div>
-            <div class="relative group/carousel" data-subpages-carousel-wrapper="subpages-carousel-4">
-              <button type="button" data-carousel-prev="subpages-carousel-4" data-visible="false" onclick="scrollSubpageCarousel('subpages-carousel-4', -1)" class="subpages-carousel-btn absolute left-1.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/95 text-[var(--text-main)] shadow-md backdrop-blur-sm hover:bg-[var(--bg-accent)] transition-all cursor-pointer" aria-label="Scroll subpages left">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
+            <div class="relative">
               <div id="subpages-carousel-4" class="subpages-carousel-track flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1.5">
-                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="eraser" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Academic Hub</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Academic Hub</span>
               </div>
-            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="corner-down-left" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Exam Center</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Exam Center</span>
               </div>
-            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
+            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="croissant" class="h-7 w-7 shrink-0" style="color:#6700C7"></i></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Project Hub</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Project Hub</span>
               </div>
-            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
+            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🎯</span></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Personal Productivity</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Personal Productivity</span>
               </div>
-            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🧠</span></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Knowledge Library</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Knowledge Library</span>
               </div>
-            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💰</span></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Student Finance</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Student Finance</span>
               </div>
-            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💼</span></span>
                 </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Career &amp; Growth</span>
+                </div>
                 
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Career &amp; Growth</span>
+              </div>
+            </a><a href="https://img.shields.io/badge/:badgeContent" target="_blank" rel="noopener noreferrer" class="group relative flex flex-col overflow-hidden rounded-2xl border border-transparent bg-[var(--bg-card)] text-left transition-all duration-200 hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="moon" class="h-7 w-7 shrink-0"></i></span>
+                </div></div>
+              <div class="flex items-center justify-between gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                <div class="flex items-center gap-2 min-w-0">
+                  
+                  <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">facebook</span>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 shrink-0 text-[var(--text-muted)] opacity-70"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
               </div>
             </a>
               </div>
-              <button type="button" data-carousel-next="subpages-carousel-4" data-visible="true" onclick="scrollSubpageCarousel('subpages-carousel-4', 1)" class="subpages-carousel-btn absolute right-1.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/95 text-[var(--text-main)] shadow-md backdrop-blur-sm hover:bg-[var(--bg-accent)] transition-all cursor-pointer" aria-label="Scroll subpages right">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m9 18 6-6-6-6"/></svg>
-              </button>
             </div>
           </div>
 <ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
@@ -1232,8 +1268,8 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
       const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
       const canLeft = track.scrollLeft > 4;
       const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
-      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
-      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+      if (prevBtn) prevBtn.disabled = !canLeft;
+      if (nextBtn) nextBtn.disabled = !canRight;
     }
 
     function scrollSubpageCarousel(trackId, dir) {

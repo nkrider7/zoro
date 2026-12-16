@@ -1102,8 +1102,8 @@
       const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
       const canLeft = track.scrollLeft > 4;
       const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
-      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
-      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+      if (prevBtn) prevBtn.disabled = !canLeft;
+      if (nextBtn) nextBtn.disabled = !canRight;
     }
 
     function scrollSubpageCarousel(trackId, dir) {
