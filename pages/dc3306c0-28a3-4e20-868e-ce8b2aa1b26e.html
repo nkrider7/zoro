@@ -401,6 +401,12 @@
     .subpages-carousel-track::-webkit-scrollbar {
       display: none;
     }
+    .subpages-carousel-btn {
+      display: flex;
+    }
+    .subpages-carousel-btn[data-visible="false"] {
+      display: none;
+    }
 
     /* Active TOC item highlight */
     .active-toc {
@@ -423,7 +429,7 @@
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
       <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
@@ -482,7 +488,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+        <div class="p-2 space-y-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -499,7 +505,7 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+          <div class="ml-2 pl-2 space-y-0.5">
             
                 <a href="../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
@@ -553,7 +559,7 @@
       </div>
 
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -1059,12 +1065,40 @@
       Prism.highlightAll();
     }
 
+    function updateSubpageCarouselButtons(track) {
+      if (!track || !track.id) return;
+      const prevBtn = document.querySelector('[data-carousel-prev="' + track.id + '"]');
+      const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
+      const canLeft = track.scrollLeft > 4;
+      const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+    }
+
     function scrollSubpageCarousel(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
       const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
       track.scrollBy({ left: delta, behavior: 'smooth' });
+      window.setTimeout(function() { updateSubpageCarouselButtons(track); }, 250);
     }
+
+    function initSubpageCarousels() {
+      const tracks = document.querySelectorAll('.subpages-carousel-track');
+      tracks.forEach(function(track) {
+        updateSubpageCarouselButtons(track);
+        track.addEventListener('scroll', function() { updateSubpageCarouselButtons(track); }, { passive: true });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSubpageCarousels);
+    } else {
+      initSubpageCarousels();
+    }
+    window.addEventListener('resize', function() {
+      document.querySelectorAll('.subpages-carousel-track').forEach(updateSubpageCarouselButtons);
+    });
 
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
     const allDatabases = {"6ec14fba-54a7-4fd3-be26-bfd689686f95":{"id":"6ec14fba-54a7-4fd3-be26-bfd689686f95","title":"Knowledge Vault \u0026 Lecture Notes","views":[{"id":"76def24c-c6fa-41a8-9818-16c6d4698c5e","name":"All Class Notes","layout":"table"},{"id":"db947db5-07a6-4fc9-8af6-6af8ca669e11","name":"Revision Readiness","layout":"board"}],"properties":[{"id":"title","name":"Note Title","type":"title","config":{"options":[]}},{"id":"prop_a03fe863-cdbb-4e57-a6f9-6d8a45c928a3","name":"Note Type","type":"select","config":{"options":[{"id":"lecture","name":"Lecture Notes","color":"blue"},{"id":"cheatsheet","name":"Summary Cheatsheet","color":"purple"},{"id":"research","name":"Research \u0026 Paper","color":"green"},{"id":"book","name":"Book Insight","color":"yellow"}]}},{"id":"prop_ce57cec1-fa47-40ba-894a-19d4ee339766","name":"Subject Code","type":"text","config":{"options":[]}},{"id":"prop_6897f8d1-a698-4abf-aebf-33e3019341b8","name":"Concept Tags","type":"text","config":{"options":[]}},{"id":"prop_3af3da1c-ab29-42ac-8d4d-b6f4c6132030","name":"Spaced Repetition","type":"select","config":{"options":[{"id":"new","name":"New Concept","color":"gray"},{"id":"rev_1","name":"Review Cycle 1","color":"yellow"},{"id":"rev_2","name":"Review Cycle 2","color":"blue"},{"id":"mastered","name":"Mastered","color":"green"}]}}],"rows":[{"id":"663b17fe-3a0d-4038-b1c9-7c9e851100c9","title":"Graph Algorithms: BFS vs DFS Space-Time Complexity","icon":{"type":"emoji","value":"🌐"},"values":{"prop_a03fe863-cdbb-4e57-a6f9-6d8a45c928a3":"cheatsheet","prop_ce57cec1-fa47-40ba-894a-19d4ee339766":"CS-201","prop_6897f8d1-a698-4abf-aebf-33e3019341b8":"graphs, algorithms, complexity","prop_3af3da1c-ab29-42ac-8d4d-b6f4c6132030":"mastered","title":"Graph Algorithms: BFS vs DFS Space-Time Complexity","name":"Graph Algorithms: BFS vs DFS Space-Time Complexity"}},{"id":"3b806b13-672b-420b-aa0d-b5fcd82c992e","title":"Orthogonal Projections \u0026 Gram-Schmidt Orthogonalization","icon":{"type":"emoji","value":"📐"},"values":{"prop_a03fe863-cdbb-4e57-a6f9-6d8a45c928a3":"lecture","prop_ce57cec1-fa47-40ba-894a-19d4ee339766":"MATH-240","prop_6897f8d1-a698-4abf-aebf-33e3019341b8":"vectors, matrices, projection","prop_3af3da1c-ab29-42ac-8d4d-b6f4c6132030":"rev_2","title":"Orthogonal Projections \u0026 Gram-Schmidt Orthogonalization","name":"Orthogonal Projections \u0026 Gram-Schmidt Orthogonalization"}},{"id":"535a5cbf-0bcc-4415-bbce-86bc6e3dafb9","title":"Deadweight Loss under Price Ceilings \u0026 Tariff Barriers","icon":{"type":"emoji","value":"📊"},"values":{"prop_a03fe863-cdbb-4e57-a6f9-6d8a45c928a3":"lecture","prop_ce57cec1-fa47-40ba-894a-19d4ee339766":"ECON-101","prop_6897f8d1-a698-4abf-aebf-33e3019341b8":"microeconomics, welfare, policy","prop_3af3da1c-ab29-42ac-8d4d-b6f4c6132030":"rev_1","title":"Deadweight Loss under Price Ceilings \u0026 Tariff Barriers","name":"Deadweight Loss under Price Ceilings \u0026 Tariff Barriers"}}]}};

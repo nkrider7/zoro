@@ -401,6 +401,12 @@
     .subpages-carousel-track::-webkit-scrollbar {
       display: none;
     }
+    .subpages-carousel-btn {
+      display: flex;
+    }
+    .subpages-carousel-btn[data-visible="false"] {
+      display: none;
+    }
 
     /* Active TOC item highlight */
     .active-toc {
@@ -423,7 +429,7 @@
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
       <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
@@ -482,7 +488,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+        <div class="p-2 space-y-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -499,7 +505,7 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+          <div class="ml-2 pl-2 space-y-0.5">
             
                 <a href="../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
@@ -553,7 +559,7 @@
       </div>
 
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -1101,12 +1107,40 @@
       Prism.highlightAll();
     }
 
+    function updateSubpageCarouselButtons(track) {
+      if (!track || !track.id) return;
+      const prevBtn = document.querySelector('[data-carousel-prev="' + track.id + '"]');
+      const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
+      const canLeft = track.scrollLeft > 4;
+      const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+    }
+
     function scrollSubpageCarousel(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
       const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
       track.scrollBy({ left: delta, behavior: 'smooth' });
+      window.setTimeout(function() { updateSubpageCarouselButtons(track); }, 250);
     }
+
+    function initSubpageCarousels() {
+      const tracks = document.querySelectorAll('.subpages-carousel-track');
+      tracks.forEach(function(track) {
+        updateSubpageCarouselButtons(track);
+        track.addEventListener('scroll', function() { updateSubpageCarouselButtons(track); }, { passive: true });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSubpageCarousels);
+    } else {
+      initSubpageCarousels();
+    }
+    window.addEventListener('resize', function() {
+      document.querySelectorAll('.subpages-carousel-track').forEach(updateSubpageCarouselButtons);
+    });
 
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
     const allDatabases = {"97efa86c-79b8-42c2-b0b6-fd80302e083b":{"id":"97efa86c-79b8-42c2-b0b6-fd80302e083b","title":"Student Expenses \u0026 Budget Ledger","views":[{"id":"58da7ac3-5665-4075-820b-b8d849329b2a","name":"Spending Breakdown (Chart View)","layout":"chart"},{"id":"0670cbb1-02de-44ed-b98b-0fd11c078a2c","name":"All Transactions \u0026 Total Spend","layout":"table"}],"properties":[{"id":"title","name":"Transaction / Item","type":"title","config":{"options":[]}},{"id":"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49","name":"Amount ($)","type":"number","config":{"options":[]}},{"id":"prop_01404533-ae24-43e7-b126-57fbdee1b9c3","name":"Expense Category","type":"select","config":{"options":[{"id":"housing","name":"Rent \u0026 Housing","color":"blue"},{"id":"food","name":"Food \u0026 Groceries","color":"green"},{"id":"textbooks","name":"Textbooks \u0026 Supplies","color":"purple"},{"id":"tech","name":"Tech \u0026 Subscriptions","color":"orange"},{"id":"leisure","name":"Personal \u0026 Leisure","color":"pink"},{"id":"income","name":"Allowance \u0026 Income","color":"emerald"}]}},{"id":"prop_2313d83f-6bdc-4603-8811-f4940a69fc45","name":"Type","type":"select","config":{"options":[{"id":"expense","name":"Expense","color":"red"},{"id":"income","name":"Income","color":"green"}]}},{"id":"prop_15d954de-f724-4d22-a61c-4d54f6274515","name":"Date","type":"date","config":{"options":[]}},{"id":"prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f","name":"Payment Method","type":"select","config":{"options":[{"id":"debit","name":"Debit Card","color":"blue"},{"id":"campus_card","name":"Campus Meal Card","color":"purple"},{"id":"credit","name":"Credit Card","color":"orange"},{"id":"bank","name":"Bank Transfer","color":"green"}]}},{"id":"prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6","name":"Status","type":"status","config":{"options":[{"id":"paid","name":"Paid","color":"green"},{"id":"pending","name":"Pending","color":"yellow"},{"id":"scheduled","name":"Scheduled","color":"blue"}]}}],"rows":[{"id":"e7fc6316-ff38-4bed-b118-52615f56f233","title":"Off-Campus Rent \u0026 Shared Utilities","icon":{"type":"emoji","value":"🏠"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":650,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"housing","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-01","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"bank","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Off-Campus Rent \u0026 Shared Utilities","name":"Off-Campus Rent \u0026 Shared Utilities"}},{"id":"18d1ac69-be22-4546-be3c-982c9a7643c4","title":"Campus Dining Hall \u0026 Meal Plan","icon":{"type":"emoji","value":"🥗"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":300,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"food","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-03","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"campus_card","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Campus Dining Hall \u0026 Meal Plan","name":"Campus Dining Hall \u0026 Meal Plan"}},{"id":"ec0c2b60-ca41-488e-81be-27617cda9e21","title":"CS 201 Algorithm Design Textbook","icon":{"type":"emoji","value":"📘"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":85,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"textbooks","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-04","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"debit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"CS 201 Algorithm Design Textbook","name":"CS 201 Algorithm Design Textbook"}},{"id":"5fbf4912-ae64-4cfa-8da4-450d9f02d139","title":"Spotify Student \u0026 Cloud AI Subscription","icon":{"type":"emoji","value":"🎵"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":16,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"tech","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-05","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"credit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Spotify Student \u0026 Cloud AI Subscription","name":"Spotify Student \u0026 Cloud AI Subscription"}},{"id":"a7d3e838-ba44-4a95-97d8-c44f0078ee3f","title":"Weekly Groceries \u0026 Study Snacks","icon":{"type":"emoji","value":"🍎"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":75,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"food","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-07","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"debit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Weekly Groceries \u0026 Study Snacks","name":"Weekly Groceries \u0026 Study Snacks"}},{"id":"76f04cbf-c35a-4956-bbe6-1f8466833df1","title":"Monthly Academic Scholarship / Allowance","icon":{"type":"emoji","value":"💵"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":1200,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"income","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"income","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-01","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"bank","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Monthly Academic Scholarship / Allowance","name":"Monthly Academic Scholarship / Allowance"}}]}};

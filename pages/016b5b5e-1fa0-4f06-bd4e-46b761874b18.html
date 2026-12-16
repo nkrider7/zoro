@@ -401,6 +401,12 @@
     .subpages-carousel-track::-webkit-scrollbar {
       display: none;
     }
+    .subpages-carousel-btn {
+      display: flex;
+    }
+    .subpages-carousel-btn[data-visible="false"] {
+      display: none;
+    }
 
     /* Active TOC item highlight */
     .active-toc {
@@ -423,7 +429,7 @@
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
       <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
@@ -482,7 +488,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+        <div class="p-2 space-y-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -499,7 +505,7 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+          <div class="ml-2 pl-2 space-y-0.5">
             
                 <a href="../pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
@@ -553,7 +559,7 @@
       </div>
 
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -1098,12 +1104,40 @@
       Prism.highlightAll();
     }
 
+    function updateSubpageCarouselButtons(track) {
+      if (!track || !track.id) return;
+      const prevBtn = document.querySelector('[data-carousel-prev="' + track.id + '"]');
+      const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
+      const canLeft = track.scrollLeft > 4;
+      const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+    }
+
     function scrollSubpageCarousel(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
       const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
       track.scrollBy({ left: delta, behavior: 'smooth' });
+      window.setTimeout(function() { updateSubpageCarouselButtons(track); }, 250);
     }
+
+    function initSubpageCarousels() {
+      const tracks = document.querySelectorAll('.subpages-carousel-track');
+      tracks.forEach(function(track) {
+        updateSubpageCarouselButtons(track);
+        track.addEventListener('scroll', function() { updateSubpageCarouselButtons(track); }, { passive: true });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSubpageCarousels);
+    } else {
+      initSubpageCarousels();
+    }
+    window.addEventListener('resize', function() {
+      document.querySelectorAll('.subpages-carousel-track').forEach(updateSubpageCarouselButtons);
+    });
 
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
     const allDatabases = {"78722e2d-2e55-4dc4-8624-386f380e4ef6":{"id":"78722e2d-2e55-4dc4-8624-386f380e4ef6","title":"Subjects \u0026 Courses Directory","views":[{"id":"e14dfc63-70c2-481d-839f-eb89c03440f2","name":"All Enrolled Courses","layout":"table"},{"id":"f54abf1e-ba59-4a98-af49-6c578e97223e","name":"By Semester","layout":"board"}],"properties":[{"id":"title","name":"Course Name","type":"title","config":{"options":[]}},{"id":"prop_990a4fc0-7de5-400d-bb63-023770ea0ab5","name":"Subject Code","type":"text","config":{"options":[]}},{"id":"prop_6d94c9a4-8187-45af-9509-d6f26034d3f8","name":"Semester","type":"select","config":{"options":[{"id":"sem_1","name":"Semester 1","color":"blue"},{"id":"sem_2","name":"Semester 2","color":"purple"},{"id":"sem_3","name":"Semester 3 (Current)","color":"green"},{"id":"sem_4","name":"Semester 4","color":"gray"}]}},{"id":"prop_7a11a847-aa19-40e8-8106-418be3298595","name":"Professor / Lecturer","type":"text","config":{"options":[]}},{"id":"prop_837cd16d-7b16-432f-a264-c6c776ae6696","name":"Credit Hours","type":"number","config":{"options":[]}},{"id":"prop_105df942-29d3-4343-bdc7-1325a92ebd5d","name":"Status","type":"status","config":{"options":[{"id":"in_progress","name":"In Progress","color":"blue"},{"id":"completed","name":"Completed","color":"green"},{"id":"enrolled","name":"Enrolled","color":"yellow"}]}},{"id":"prop_744dd760-c0ca-4a8e-909d-5a245637a082","name":"Target Grade","type":"select","config":{"options":[{"id":"a_plus","name":"A+ (95-100)","color":"green"},{"id":"a","name":"A (90-94)","color":"emerald"},{"id":"b_plus","name":"B+ (85-89)","color":"blue"}]}},{"id":"prop_dd90e03a-34df-4a8b-8315-1c2b60ff380a","name":"Button","type":"button","icon":"play","config":{"buttonLabel":"Button","buttonColor":"blue","buttonStyle":"solid","buttonActions":[],"options":[]}}],"rows":[{"id":"e74babed-1049-47ea-8ca8-081576dbc7fb","title":"Data Structures \u0026 Algorithms","icon":{"type":"emoji","value":"💻"},"values":{"prop_990a4fc0-7de5-400d-bb63-023770ea0ab5":"CS-201","prop_6d94c9a4-8187-45af-9509-d6f26034d3f8":"sem_3","prop_7a11a847-aa19-40e8-8106-418be3298595":"Dr. Evelyn Vance","prop_837cd16d-7b16-432f-a264-c6c776ae6696":4,"prop_105df942-29d3-4343-bdc7-1325a92ebd5d":"in_progress","prop_744dd760-c0ca-4a8e-909d-5a245637a082":"a_plus","title":"Data Structures \u0026 Algorithms","name":"Data Structures \u0026 Algorithms"}},{"id":"3dd768ef-e901-407b-a6ba-97009642e6b8","title":"Linear Algebra \u0026 Differential Equations","icon":{"type":"emoji","value":"📐"},"values":{"prop_990a4fc0-7de5-400d-bb63-023770ea0ab5":"MATH-240","prop_6d94c9a4-8187-45af-9509-d6f26034d3f8":"sem_3","prop_7a11a847-aa19-40e8-8106-418be3298595":"Prof. Arthur Chen","prop_837cd16d-7b16-432f-a264-c6c776ae6696":4,"prop_105df942-29d3-4343-bdc7-1325a92ebd5d":"in_progress","prop_744dd760-c0ca-4a8e-909d-5a245637a082":"a","title":"Linear Algebra \u0026 Differential Equations","name":"Linear Algebra \u0026 Differential Equations"}},{"id":"1625c7f5-d086-478a-9a1b-db100fbc5141","title":"Principles of Microeconomics","icon":{"type":"emoji","value":"📊"},"values":{"prop_990a4fc0-7de5-400d-bb63-023770ea0ab5":"ECON-101","prop_6d94c9a4-8187-45af-9509-d6f26034d3f8":"sem_3","prop_7a11a847-aa19-40e8-8106-418be3298595":"Dr. Marcus Reed","prop_837cd16d-7b16-432f-a264-c6c776ae6696":3,"prop_105df942-29d3-4343-bdc7-1325a92ebd5d":"in_progress","prop_744dd760-c0ca-4a8e-909d-5a245637a082":"a","title":"Principles of Microeconomics","name":"Principles of Microeconomics"}},{"id":"7e086d62-ed12-4cf5-bff6-a03a90ba4566","title":"Classical Mechanics \u0026 Thermodynamics","icon":{"type":"emoji","value":"⚡"},"values":{"prop_990a4fc0-7de5-400d-bb63-023770ea0ab5":"PHYS-150","prop_6d94c9a4-8187-45af-9509-d6f26034d3f8":"sem_3","prop_7a11a847-aa19-40e8-8106-418be3298595":"Dr. Sarah Lin","prop_837cd16d-7b16-432f-a264-c6c776ae6696":4,"prop_105df942-29d3-4343-bdc7-1325a92ebd5d":"in_progress","prop_744dd760-c0ca-4a8e-909d-5a245637a082":"a_plus","title":"Classical Mechanics \u0026 Thermodynamics","name":"Classical Mechanics \u0026 Thermodynamics"}}]}};

@@ -401,6 +401,12 @@
     .subpages-carousel-track::-webkit-scrollbar {
       display: none;
     }
+    .subpages-carousel-btn {
+      display: flex;
+    }
+    .subpages-carousel-btn[data-visible="false"] {
+      display: none;
+    }
 
     /* Active TOC item highlight */
     .active-toc {
@@ -423,7 +429,7 @@
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
       <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
@@ -474,7 +480,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+        <div class="p-2 space-y-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -491,7 +497,7 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+          <div class="ml-2 pl-2 space-y-0.5">
             
                 <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
@@ -552,7 +558,7 @@
       </div>
 
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -714,8 +720,12 @@
               <span class="text-[11px] uppercase font-semibold text-[var(--text-muted)] tracking-wider">Subpages</span>
               <span class="rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">7</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5">
-              <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+            <div class="relative group/carousel" data-subpages-carousel-wrapper="subpages-carousel-4">
+              <button type="button" data-carousel-prev="subpages-carousel-4" data-visible="false" onclick="scrollSubpageCarousel('subpages-carousel-4', -1)" class="subpages-carousel-btn absolute left-1.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/95 text-[var(--text-main)] shadow-md backdrop-blur-sm hover:bg-[var(--bg-accent)] transition-all cursor-pointer" aria-label="Scroll subpages left">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <div id="subpages-carousel-4" class="subpages-carousel-track flex items-stretch gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1.5">
+                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
               <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="eraser" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
@@ -723,7 +733,7 @@
                 
                 <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Academic Hub</span>
               </div>
-            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
               <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="corner-down-left" class="h-7 w-7 shrink-0"></i></span>
                 </div></div>
@@ -731,7 +741,7 @@
                 
                 <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Exam Center</span>
               </div>
-            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
               <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="croissant" class="h-7 w-7 shrink-0" style="color:#6700C7"></i></span>
                 </div></div>
@@ -739,31 +749,7 @@
                 
                 <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Project Hub</span>
               </div>
-            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
-                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💼</span></span>
-                </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
-                
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Career &amp; Growth</span>
-              </div>
-            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
-                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💰</span></span>
-                </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
-                
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Student Finance</span>
-              </div>
-            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
-              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
-                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🧠</span></span>
-                </div></div>
-              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
-                
-                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Knowledge Library</span>
-              </div>
-            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
               <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
                   <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🎯</span></span>
                 </div></div>
@@ -771,7 +757,35 @@
                 
                 <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Personal Productivity</span>
               </div>
+            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🧠</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Knowledge Library</span>
+              </div>
+            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💰</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Student Finance</span>
+              </div>
+            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline w-[148px] sm:w-[168px] shrink-0 snap-start">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💼</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Career &amp; Growth</span>
+              </div>
             </a>
+              </div>
+              <button type="button" data-carousel-next="subpages-carousel-4" data-visible="true" onclick="scrollSubpageCarousel('subpages-carousel-4', 1)" class="subpages-carousel-btn absolute right-1.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-main)]/95 text-[var(--text-main)] shadow-md backdrop-blur-sm hover:bg-[var(--bg-accent)] transition-all cursor-pointer" aria-label="Scroll subpages right">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
             </div>
           </div>
 <ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
@@ -1212,12 +1226,40 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
       Prism.highlightAll();
     }
 
+    function updateSubpageCarouselButtons(track) {
+      if (!track || !track.id) return;
+      const prevBtn = document.querySelector('[data-carousel-prev="' + track.id + '"]');
+      const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
+      const canLeft = track.scrollLeft > 4;
+      const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+    }
+
     function scrollSubpageCarousel(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
       const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
       track.scrollBy({ left: delta, behavior: 'smooth' });
+      window.setTimeout(function() { updateSubpageCarouselButtons(track); }, 250);
     }
+
+    function initSubpageCarousels() {
+      const tracks = document.querySelectorAll('.subpages-carousel-track');
+      tracks.forEach(function(track) {
+        updateSubpageCarouselButtons(track);
+        track.addEventListener('scroll', function() { updateSubpageCarouselButtons(track); }, { passive: true });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSubpageCarousels);
+    } else {
+      initSubpageCarousels();
+    }
+    window.addEventListener('resize', function() {
+      document.querySelectorAll('.subpages-carousel-track').forEach(updateSubpageCarouselButtons);
+    });
 
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
     const allDatabases = {"27caa07e-bb20-4ee6-b641-993cc142eb9f":{"id":"27caa07e-bb20-4ee6-b641-993cc142eb9f","title":"Exam \u0026 Assessment Tracker","views":[{"id":"3126752a-8c60-4d68-8b96-2ffcd8d89b66","name":"Upcoming Exams Schedule","layout":"table"},{"id":"eec469e7-fb20-4ee1-89c0-beed9f2b9e92","name":"Preparation Stages","layout":"board"},{"id":"30db1955-8e43-4ab7-9a3e-ecafc2dc8327","name":"Calendar view","layout":"calendar"},{"id":"2e4d0cd5-0873-4b29-8575-0b82f6a9584c","name":"Chart","layout":"chart"},{"id":"6f959d34-c7e7-40e8-abe1-ad62aad25994","name":"List view","layout":"list"}],"properties":[{"id":"title","name":"Exam Name","type":"title","config":{"options":[]}},{"id":"prop_6919bf99-0016-4344-9d20-0919a77e9b16","name":"Subject Code","type":"text","config":{"options":[]}},{"id":"prop_7781b41a-3711-4c10-9313-b90c302c24bb","name":"Exam Date","type":"date","config":{"options":[]}},{"id":"prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec","name":"Exam Type","type":"select","config":{"options":[{"id":"midterm","name":"Midterm Exam","color":"orange"},{"id":"final","name":"Final Examination","color":"red"},{"id":"quiz","name":"Quiz / Assessment","color":"blue"},{"id":"lab_practical","name":"Lab Practical","color":"purple"}]}},{"id":"prop_65e07be0-4673-4a13-a683-b1b9454fd41d","name":"Readiness Status","type":"status","config":{"options":[{"id":"not_started","name":"Not Started","color":"gray"},{"id":"reviewing","name":"Reviewing Syllabus","color":"yellow"},{"id":"practice_tests","name":"Practice Tests","color":"purple"},{"id":"ready","name":"Ready \u0026 Confident","color":"green"}]}},{"id":"prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484","name":"Grade Weight (%)","type":"number","config":{"options":[]}},{"id":"prop_200757bf-523f-496a-83d4-f2f719d4eb1d","name":"Target Score","type":"number","config":{"options":[]}},{"id":"prop_431794c1-b837-49a8-be66-faeb3429bb75","name":"Button","type":"button","icon":"play","config":{"buttonLabel":"Button","buttonColor":"purple","buttonStyle":"solid","buttonActions":[{"type":"show_confirmation","confirmationTitle":"Are you sure?","confirmationMessage":"Do you want to proceed with {{title}}?","id":"act_1796749750385_v6dw"}],"buttonIcon":"none","buttonDisableAfterClick":true,"buttonDisabledBehavior":"disable","buttonDisabledLabel":"Done","buttonDisabledColor":"blue","buttonDisabledIcon":"check","buttonLoadingLabel":"runnly","options":[]}},{"id":"prop_f4fde7f1-60e2-4f50-96d4-ba337a679d41","name":"Date","type":"date","icon":"calendar","config":{"options":[]}}],"rows":[{"id":"2efc0ac3-9cba-4af9-a679-f720bc9f415e","title":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming","icon":{"type":"emoji","value":"💻"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"CS-201","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-20 -\u003e 2026-11-28","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"midterm","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"reviewing","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":30,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":95,"prop_431794c1-b837-49a8-be66-faeb3429bb75":{"clickedAt":1796749754473},"prop_f4fde7f1-60e2-4f50-96d4-ba337a679d41":"2026-12-08T12:00 -\u003e 2026-12-25T12:00","title":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming","name":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming"}},{"id":"9966772a-dd40-48dc-9718-b48aded1c971","title":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps","icon":{"type":"emoji","value":"📐"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"MATH-240","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-26","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"midterm","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"practice_tests","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":25,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":98,"title":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps","name":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps"}},{"id":"2ef6fd4d-1220-495a-a6c3-9724e7c8a29c","title":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition","icon":{"type":"emoji","value":"📊"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"ECON-101","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-18","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"quiz","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"ready","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":15,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":100,"title":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition","name":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition"}},{"id":"a961885a-6567-4b5d-ba81-e415d5fc0a45","title":"PHYS 150 Comprehensive Final Exam","icon":{"type":"emoji","value":"⚡"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"PHYS-150","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-12-14","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"final","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"not_started","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":40,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":92,"title":"PHYS 150 Comprehensive Final Exam","name":"PHYS 150 Comprehensive Final Exam"}}]},"8411c74a-8ac3-45fb-9580-2b93a2a3c18d":{"id":"8411c74a-8ac3-45fb-9580-2b93a2a3c18d","title":"Daily Habit \u0026 Routine Tracker","views":[{"id":"5bc0d054-6733-4978-9c13-9edea23ee13e","name":"Daily Routine Matrix","layout":"table"}],"properties":[{"id":"title","name":"Routine Habit","type":"title","config":{"options":[]}},{"id":"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061","name":"Frequency","type":"select","config":{"options":[{"id":"daily","name":"Everyday","color":"blue"},{"id":"weekdays","name":"Weekdays Only","color":"green"},{"id":"weekly","name":"Weekly Target","color":"purple"}]}},{"id":"prop_3544c031-73ae-4bda-9e86-7499a7089902","name":"Category","type":"select","config":{"options":[{"id":"academic","name":"Deep Study","color":"blue"},{"id":"health","name":"Physical Health","color":"green"},{"id":"mindset","name":"Mindset \u0026 Reflection","color":"purple"},{"id":"skills","name":"Skill Building","color":"orange"}]}},{"id":"prop_a819f341-a9f8-4111-84a5-9b51740a4f50","name":"Target Duration","type":"text","config":{"options":[]}},{"id":"prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c","name":"Current Streak (Days)","type":"number","config":{"options":[]}}],"rows":[{"id":"11575bb8-19e5-4b96-8c51-9fac90b0bace","title":"Deep Focus Pomodoro Block (90 mins)","icon":{"type":"emoji","value":"⏱️"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"academic","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"90 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":18,"title":"Deep Focus Pomodoro Block (90 mins)","name":"Deep Focus Pomodoro Block (90 mins)"}},{"id":"9a401046-ccd6-4c25-8754-ff5020d440d9","title":"Active Recall \u0026 Flashcard Spaced Repetition","icon":{"type":"emoji","value":"🃏"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"academic","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"25 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":24,"title":"Active Recall \u0026 Flashcard Spaced Repetition","name":"Active Recall \u0026 Flashcard Spaced Repetition"}},{"id":"94b2b4db-790c-445c-bcbf-d6387a4ecaf5","title":"Gym Workout \u0026 Cardiovascular Training","icon":{"type":"emoji","value":"🏋️"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"weekdays","prop_3544c031-73ae-4bda-9e86-7499a7089902":"health","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"45 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":12,"title":"Gym Workout \u0026 Cardiovascular Training","name":"Gym Workout \u0026 Cardiovascular Training"}},{"id":"01e3d81a-92d5-48f9-97e9-fcc0b4c6a83f","title":"Read 15 Pages of Research or Non-Fiction","icon":{"type":"emoji","value":"📖"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"mindset","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"20 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":30,"title":"Read 15 Pages of Research or Non-Fiction","name":"Read 15 Pages of Research or Non-Fiction"}}]}};

@@ -401,6 +401,12 @@
     .subpages-carousel-track::-webkit-scrollbar {
       display: none;
     }
+    .subpages-carousel-btn {
+      display: flex;
+    }
+    .subpages-carousel-btn[data-visible="false"] {
+      display: none;
+    }
 
     /* Active TOC item highlight */
     .active-toc {
@@ -423,7 +429,7 @@
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
-    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
       <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
       <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
@@ -482,7 +488,7 @@
 
       <!-- Document Pages Hierarchy (When subpages exist) -->
       
-        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+        <div class="p-2 space-y-1">
           <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
             <span>PAGES</span>
             <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
@@ -499,7 +505,7 @@
           </a>
 
           <!-- Nested Subpages -->
-          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+          <div class="ml-2 pl-2 space-y-0.5">
             
                 <a href="../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
                   <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
@@ -553,7 +559,7 @@
       </div>
 
       <!-- Bottom SoulSpace Branding & Theme Toggle -->
-      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+      <div class="shrink-0 px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
         <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center">
             <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
@@ -1059,12 +1065,40 @@
       Prism.highlightAll();
     }
 
+    function updateSubpageCarouselButtons(track) {
+      if (!track || !track.id) return;
+      const prevBtn = document.querySelector('[data-carousel-prev="' + track.id + '"]');
+      const nextBtn = document.querySelector('[data-carousel-next="' + track.id + '"]');
+      const canLeft = track.scrollLeft > 4;
+      const canRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 4;
+      if (prevBtn) prevBtn.setAttribute('data-visible', canLeft ? 'true' : 'false');
+      if (nextBtn) nextBtn.setAttribute('data-visible', canRight ? 'true' : 'false');
+    }
+
     function scrollSubpageCarousel(trackId, dir) {
       const track = document.getElementById(trackId);
       if (!track) return;
       const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
       track.scrollBy({ left: delta, behavior: 'smooth' });
+      window.setTimeout(function() { updateSubpageCarouselButtons(track); }, 250);
     }
+
+    function initSubpageCarousels() {
+      const tracks = document.querySelectorAll('.subpages-carousel-track');
+      tracks.forEach(function(track) {
+        updateSubpageCarouselButtons(track);
+        track.addEventListener('scroll', function() { updateSubpageCarouselButtons(track); }, { passive: true });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSubpageCarousels);
+    } else {
+      initSubpageCarousels();
+    }
+    window.addEventListener('resize', function() {
+      document.querySelectorAll('.subpages-carousel-track').forEach(updateSubpageCarouselButtons);
+    });
 
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
     const allDatabases = {"4323919c-6145-404b-9d79-24644b6c6f53":{"id":"4323919c-6145-404b-9d79-24644b6c6f53","title":"Coursework \u0026 Assignment Manager","views":[{"id":"01c1ba5d-2842-438a-b2c6-187c97a6934b","name":"Pipeline Kanban","layout":"board"},{"id":"5c4549d5-2d8c-4de4-8758-58b7f6cdd6ff","name":"All Assignments","layout":"table"}],"properties":[{"id":"title","name":"Assignment Title","type":"title","config":{"options":[]}},{"id":"prop_6cc81925-18f5-4720-926f-119f48d7d04a","name":"Subject Code","type":"text","config":{"options":[]}},{"id":"prop_ac7f59f0-37ff-4a0a-b2b7-f82e3049f224","name":"Deadline","type":"date","config":{"options":[]}},{"id":"prop_33e2bc0b-5d52-486b-b952-5c0d669a0e81","name":"Submission Status","type":"status","config":{"options":[{"id":"not_started","name":"Not Started","color":"gray"},{"id":"drafting","name":"Drafting / Working","color":"blue"},{"id":"polishing","name":"Polishing \u0026 Testing","color":"purple"},{"id":"submitted","name":"Submitted","color":"green"}]}},{"id":"prop_7e00040d-5b94-4893-aaa3-741902f03993","name":"Priority","type":"select","config":{"options":[{"id":"high","name":"High","color":"red"},{"id":"medium","name":"Medium","color":"yellow"},{"id":"low","name":"Low","color":"gray"}]}},{"id":"prop_5861d6b8-b87a-4830-b682-868d82b80f5c","name":"Grade / Result","type":"text","config":{"options":[]}}],"rows":[{"id":"b0f88353-4c07-4b71-b9d0-732fac33ac36","title":"Programming Assignment 3: Dijkstra \u0026 A* Pathfinding","icon":{"type":"emoji","value":"🗺️"},"values":{"prop_6cc81925-18f5-4720-926f-119f48d7d04a":"CS-201","prop_ac7f59f0-37ff-4a0a-b2b7-f82e3049f224":"2026-11-16","prop_33e2bc0b-5d52-486b-b952-5c0d669a0e81":"drafting","prop_7e00040d-5b94-4893-aaa3-741902f03993":"high","prop_5861d6b8-b87a-4830-b682-868d82b80f5c":"Pending","title":"Programming Assignment 3: Dijkstra \u0026 A* Pathfinding","name":"Programming Assignment 3: Dijkstra \u0026 A* Pathfinding"}},{"id":"c7072f09-d2c7-4267-9a12-7a8b3edbe302","title":"Linear Algebra Problem Set 5: Inner Product Spaces","icon":{"type":"emoji","value":"📐"},"values":{"prop_6cc81925-18f5-4720-926f-119f48d7d04a":"MATH-240","prop_ac7f59f0-37ff-4a0a-b2b7-f82e3049f224":"2026-11-19","prop_33e2bc0b-5d52-486b-b952-5c0d669a0e81":"not_started","prop_7e00040d-5b94-4893-aaa3-741902f03993":"medium","prop_5861d6b8-b87a-4830-b682-868d82b80f5c":"Pending","title":"Linear Algebra Problem Set 5: Inner Product Spaces","name":"Linear Algebra Problem Set 5: Inner Product Spaces"}},{"id":"3423e975-707e-4e50-81d5-91d891a1d354","title":"Market Failure \u0026 Environmental Taxes Essay","icon":{"type":"emoji","value":"📄"},"values":{"prop_6cc81925-18f5-4720-926f-119f48d7d04a":"ECON-101","prop_ac7f59f0-37ff-4a0a-b2b7-f82e3049f224":"2026-11-05","prop_33e2bc0b-5d52-486b-b952-5c0d669a0e81":"submitted","prop_7e00040d-5b94-4893-aaa3-741902f03993":"medium","prop_5861d6b8-b87a-4830-b682-868d82b80f5c":"A (96/100)","title":"Market Failure \u0026 Environmental Taxes Essay","name":"Market Failure \u0026 Environmental Taxes Essay"}}]}};
