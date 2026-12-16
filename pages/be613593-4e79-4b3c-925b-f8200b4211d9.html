@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Write A Good Blog  | What the fuck</title>
-  <meta name="description" content="Write A Good Blog  - Published with SoulSpace">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8D%91</text></svg>">
-  <meta property="og:title" content="Write A Good Blog  | What the fuck">
-  <meta property="og:description" content="Write A Good Blog  - Published with SoulSpace">
+  <title>Student Finance | Github page x Soulspace</title>
+  <meta name="description" content="Student Finance - Published with SoulSpace">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A4%AF</text></svg>">
+  <meta property="og:title" content="Student Finance | Github page x Soulspace">
+  <meta property="og:description" content="Student Finance - Published with SoulSpace">
   <meta property="og:type" content="article">
   <meta name="generator" content="SoulSpace GitHub Pages Engine">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -394,6 +394,14 @@
       fill: var(--ghost-eye);
     }
 
+    .subpages-carousel-track {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .subpages-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Active TOC item highlight */
     .active-toc {
       background-color: rgba(99, 102, 241, 0.12) !important;
@@ -410,22 +418,19 @@
 
   <!-- Mobile Backdrop Overlay -->
   
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200 hidden opacity-0 pointer-events-none md:hidden"></div>
+  
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
-  <!-- Main Canvas Area -->
-  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
-    
-    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
-    <header class="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
-      <!-- Left: Sidebar Toggle or Brand Logo -->
-      <div class="flex items-center gap-2 min-w-0 justify-self-start">
-        
-          <a href="https://www.soularise.space/" class="flex items-center gap-2 min-w-0 no-underline group" title="Soul Space">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg group-hover:bg-[var(--bg-accent)] transition-colors">
-              <span class="pointer-events-none flex items-center justify-center">
-                <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
+      <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
+      <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="https://www.soularise.space/" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-accent)] transition-colors" title="Soul Space">
+            <span class="pointer-events-none flex items-center justify-center">
+              <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
   <defs>
     <linearGradient id="ghost-ring" x1="-201" y1="0" x2="201" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563EB" />
@@ -451,12 +456,155 @@
     <path class="soulspace-ghost-body" d="M 373.2 112.5 C 375.2 132.8, 381.4 139.0, 401.7 143.9 C 381.4 148.8, 375.2 155.0, 373.2 175.3 C 371.2 155.0, 365.0 148.8, 344.7 143.9 C 365.0 139.0, 371.2 132.8, 373.2 112.5 Z" />
   </g>
 </svg>
-              </span>
             </span>
-            
-              <span class="text-xs font-semibold tracking-tight text-[var(--text-main)] truncate hidden sm:inline">Soul Space</span>
-            
           </a>
+          
+            <span class="text-xs font-semibold tracking-tight text-[var(--text-main)] truncate">Soul Space</span>
+          
+        </div>
+        <button onclick="toggleSidebar()" class="h-7 w-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Collapse sidebar">
+          <i data-lucide="chevrons-left" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      
+        <!-- Back to Parent Document Link -->
+        <div class="px-3 pt-3">
+          <a href="../index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-xs font-medium text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors no-underline shadow-2xs">
+            <i data-lucide="arrow-left" class="h-3.5 w-3.5 text-[var(--text-muted)]"></i>
+            <span class="truncate">Back to Student Dashboard</span>
+          </a>
+        </div>
+      
+
+      <!-- Minimal Document Item (when no subpages exist) -->
+      
+
+      <!-- Document Pages Hierarchy (When subpages exist) -->
+      
+        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+          <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
+            <span>PAGES</span>
+            <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
+              7
+            </span>
+          </div>
+
+          <!-- Main Document Item -->
+          <a href="../index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+            <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+              <i data-lucide="file-text" class="h-3.5 w-3.5 opacity-70"></i>
+            </div>
+            <span class="truncate">Student Dashboard</span>
+          </a>
+
+          <!-- Nested Subpages -->
+          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+            
+                <a href="../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Eraser" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Academic Hub</span>
+                </a>
+              
+                <a href="../pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="CornerDownLeft" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Exam Center</span>
+                </a>
+              
+                <a href="../pages/e899d826-f4fa-4055-afae-f872881ca444.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Croissant" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Project Hub</span>
+                </a>
+              
+                <a href="../pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    💼
+                  </div>
+                  <span class="truncate">Career &amp; Growth</span>
+                </a>
+              
+                <a href="../pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    🧠
+                  </div>
+                  <span class="truncate">Knowledge Library</span>
+                </a>
+              
+                <a href="../pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    🎯
+                  </div>
+                  <span class="truncate">Personal Productivity</span>
+                </a>
+              
+          </div>
+        </div>
+      
+
+      <!-- Table of Contents (or Database Table Content) -->
+      <div class="flex-1 overflow-y-auto px-2 py-3 space-y-1">
+        
+      </div>
+
+      <!-- Bottom SoulSpace Branding & Theme Toggle -->
+      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+        <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+            <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
+  <defs>
+    <linearGradient id="ghost-ring" x1="-201" y1="0" x2="201" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="35%" stop-color="#4F46E5" />
+      <stop offset="70%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#C026D3" />
+    </linearGradient>
+    <path id="ghost-ring-shape" fill-rule="evenodd" d="M -201 0 A 201 55.5 0 1 0 201 0 A 201 55.5 0 1 0 -201 0 Z M -164 -5.5 A 163.5 35.5 0 1 1 163 -5.5 A 163.5 35.5 0 1 1 -164 -5.5 Z" />
+    <clipPath id="ghost-ring-clip">
+      <rect x="-145" y="10" width="290" height="90" />
+    </clipPath>
+  </defs>
+  <g transform="translate(256 258) scale(1.14) translate(-256 -258)">
+    <g transform="translate(257.5 266) rotate(-15.6)">
+      <use href="#ghost-ring-shape" fill="url(#ghost-ring)" />
+    </g>
+    <path class="soulspace-ghost-body" d="M 244.5 126.5 C 305.5 119.5, 353.5 162.0, 360.5 223.0 L 376.2 332.5 C 378.8 352.5, 365.5 367.2, 347.5 368.8 C 332.2 370.2, 319.8 359.5, 312.8 349.0 C 309.5 344.2, 305.2 344.8, 303.2 350.0 C 297.2 365.8, 282.5 380.2, 263.0 382.0 C 243.5 383.8, 227.5 371.5, 220.2 358.0 C 217.5 353.0, 213.2 353.5, 210.8 358.8 C 204.8 372.0, 193.5 385.0, 177.5 386.5 C 159.5 388.2, 148.2 373.8, 146.5 354.0 L 139.2 248.5 C 134.5 186.5, 183.5 133.5, 244.5 126.5 Z" />
+    <circle class="soulspace-ghost-eye" cx="205.8" cy="239.1" r="28.6" />
+    <circle class="soulspace-ghost-eye" cx="295.4" cy="227.8" r="28.6" />
+    <g transform="translate(257.5 266) rotate(-15.6)" clip-path="url(#ghost-ring-clip)">
+      <use href="#ghost-ring-shape" fill="url(#ghost-ring)" />
+    </g>
+    <path class="soulspace-ghost-body" d="M 373.2 112.5 C 375.2 132.8, 381.4 139.0, 401.7 143.9 C 381.4 148.8, 375.2 155.0, 373.2 175.3 C 371.2 155.0, 365.0 148.8, 344.7 143.9 C 365.0 139.0, 371.2 132.8, 373.2 112.5 Z" />
+  </g>
+</svg>
+          </span>
+          <span class="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text-main)] truncate">Made with SoulSpace</span>
+        </a>
+        <button onclick="toggleTheme()" class="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-accent)] flex items-center justify-center text-xs transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Toggle theme">
+          <span class="theme-icon-container">
+            <i data-lucide="moon" class="h-4 w-4"></i>
+          </span>
+        </button>
+      </div>
+    </aside>
+  
+
+  <!-- Main Canvas Area -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
+    
+    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
+    <header class="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
+      <!-- Left: Sidebar Toggle or Brand Logo -->
+      <div class="flex items-center gap-2 min-w-0 justify-self-start">
+        
+          <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
+            <i data-lucide="panel-left-open" class="h-4 w-4"></i>
+          </button>
         
       </div>
 
@@ -464,15 +612,15 @@
       <div id="navbar-page-title" class="flex items-center justify-center gap-1.5 min-w-0 max-w-[56vw] sm:max-w-[44vw] justify-self-center">
         
           <a href="../index.html" class="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] truncate no-underline hidden sm:flex items-center gap-1 max-w-[140px]">
-            <span class="truncate">My Portfolio</span>
+            <span class="truncate">Student Dashboard</span>
             <span class="opacity-45">/</span>
           </a>
         
         <div class="flex items-center gap-1.5 min-w-0">
           <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-            📟
+            💰
           </div>
-          <span class="text-xs sm:text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Write A Good Blog </span>
+          <span class="text-xs sm:text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Student Finance</span>
         </div>
       </div>
 
@@ -497,7 +645,7 @@
       <div id="floating-toc-root" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-row-reverse items-center select-none group pointer-events-auto">
         <!-- 1. Sleek Vertical Dashes Indicator (Right edge) -->
         <div id="floating-toc-dashes" class="flex flex-col items-end gap-1.5 py-2 px-1.5 cursor-pointer rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Table of contents" onclick="toggleFloatingToc()">
-          <div data-toc-dash="heading-0-can-ai-replace-the-accountant" onclick="event.stopPropagation(); scrollToHeading('heading-0-can-ai-replace-the-accountant')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-2-what-ai-can-do-well" onclick="event.stopPropagation(); scrollToHeading('heading-2-what-ai-can-do-well')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-10-where-human-accountants-still-matter" onclick="event.stopPropagation(); scrollToHeading('heading-10-where-human-accountants-still-matter')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-13-a-new-role-for-accountants" onclick="event.stopPropagation(); scrollToHeading('heading-13-a-new-role-for-accountants')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-16-the-bottom-line" onclick="event.stopPropagation(); scrollToHeading('heading-16-the-bottom-line')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
+          <div data-toc-dash="heading-0-student-finance-budget-tracker" onclick="event.stopPropagation(); scrollToHeading('heading-0-student-finance-budget-tracker')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-2-expense-ledger-category-breakdown-graph-view" onclick="event.stopPropagation(); scrollToHeading('heading-2-expense-ledger-category-breakdown-graph-view')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-4-monthly-spending-guidelines" onclick="event.stopPropagation(); scrollToHeading('heading-4-monthly-spending-guidelines')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
         </div>
 
         <!-- 2. Minimal Expanded Outline Card -->
@@ -510,15 +658,11 @@
           </div>
           <div id="floating-toc-list" class="flex-1 overflow-y-auto space-y-px max-h-[50vh]">
             
-              <button data-toc-id="heading-0-can-ai-replace-the-accountant" onclick="scrollToHeading('heading-0-can-ai-replace-the-accountant')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block font-medium text-[var(--text-main)]">Can AI Replace the Accountant?</button>
+              <button data-toc-id="heading-0-student-finance-budget-tracker" onclick="scrollToHeading('heading-0-student-finance-budget-tracker')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block font-medium text-[var(--text-main)]">Student Finance &amp; Budget Tracker</button>
             
-              <button data-toc-id="heading-2-what-ai-can-do-well" onclick="scrollToHeading('heading-2-what-ai-can-do-well')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">What AI Can Do Well</button>
+              <button data-toc-id="heading-2-expense-ledger-category-breakdown-graph-view" onclick="scrollToHeading('heading-2-expense-ledger-category-breakdown-graph-view')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">📊 Expense Ledger &amp; Category Breakdown (Graph View)</button>
             
-              <button data-toc-id="heading-10-where-human-accountants-still-matter" onclick="scrollToHeading('heading-10-where-human-accountants-still-matter')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Where Human Accountants Still Matter</button>
-            
-              <button data-toc-id="heading-13-a-new-role-for-accountants" onclick="scrollToHeading('heading-13-a-new-role-for-accountants')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">A New Role for Accountants</button>
-            
-              <button data-toc-id="heading-16-the-bottom-line" onclick="scrollToHeading('heading-16-the-bottom-line')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">The Bottom Line</button>
+              <button data-toc-id="heading-4-monthly-spending-guidelines" onclick="scrollToHeading('heading-4-monthly-spending-guidelines')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Monthly Spending Guidelines</button>
             
           </div>
         </div>
@@ -533,14 +677,14 @@
       
       <!-- Page Icon Overlapping Banner -->
       
-        <div class="relative z-10 w-fit mb-4 mx-auto select-none">
-          <span class="inline-flex items-center justify-center leading-none select-none text-[3.75rem] sm:text-[4rem]">📟</span>
+        <div class="relative z-10 w-fit mb-4  select-none">
+          <span class="inline-flex items-center justify-center leading-none select-none text-[3.75rem] sm:text-[4rem]">💰</span>
         </div>
       
 
       <!-- Title & Metadata -->
-      <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 text-center">
-        Write A Good Blog 
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 ">
+        Student Finance
       </h1>
       
       
@@ -549,46 +693,29 @@
 
       <!-- Article Body -->
       <article class="space-y-2 text-[var(--text-main)] text-sm sm:text-base leading-relaxed">
-        <h1 id="heading-0-can-ai-replace-the-accountant" class="text-2xl sm:text-3xl font-bold mt-8 mb-4 tracking-tight text-[var(--text-main)] group ">
-          <span>Can AI Replace the Accountant?</span><a href="#heading-0-can-ai-replace-the-accountant" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+        <h1 id="heading-0-student-finance-budget-tracker" class="text-2xl sm:text-3xl font-bold mt-8 mb-4 tracking-tight text-[var(--text-main)] group ">
+          <span>Student Finance &amp; Budget Tracker</span><a href="#heading-0-student-finance-budget-tracker" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h1>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Artificial intelligence is changing how businesses manage their finances. From sorting transactions to preparing reports, AI-powered tools can complete many routine accounting tasks faster than a person. That raises an important question: could AI replace the accountant?</p>
-<h2 id="heading-2-what-ai-can-do-well" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>What AI Can Do Well</span><a href="#heading-2-what-ai-can-do-well" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+<p class="leading-relaxed my-3 text-[var(--text-main)] ">Track semester expenses, textbook fees, food budgets, and view category breakdowns with live chart visuals and total spend calculations.</p>
+<h2 id="heading-2-expense-ledger-category-breakdown-graph-view" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>📊 Expense Ledger &amp; Category Breakdown (Graph View)</span><a href="#heading-2-expense-ledger-category-breakdown-graph-view" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">AI can process large amounts of financial data quickly and consistently. It can help with tasks such as:</p>
-<ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
-<li class="">Categorizing expenses and transactions</li>
-<li class="">Matching invoices with payments</li>
-<li class="">Flagging unusual activity</li>
-<li class="">Creating basic financial reports</li>
-<li class="">Sending reminders about bills and deadlines</li>
-</ul>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Automating these repetitive tasks can save time and reduce some forms of human error. It may also make bookkeeping tools more accessible to small businesses and individuals.</p>
-<h2 id="heading-10-where-human-accountants-still-matter" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>Where Human Accountants Still Matter</span><a href="#heading-10-where-human-accountants-still-matter" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+<div id="db-view-97efa86c-79b8-42c2-b0b6-fd80302e083b" class="my-8" data-database-id="97efa86c-79b8-42c2-b0b6-fd80302e083b"></div>
+<h2 id="heading-4-monthly-spending-guidelines" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Monthly Spending Guidelines</span><a href="#heading-4-monthly-spending-guidelines" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Accounting involves more than entering numbers. Accountants interpret financial information, explain what it means, and help people make decisions. They also bring professional judgment to complicated situations, such as changing tax rules, unusual transactions, audits, and business growth plans.</p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Human accountants can ask follow-up questions, understand a client’s goals, and adapt their advice to the circumstances. They can also take responsibility for professional work in a way an automated tool cannot. AI-generated results may be incomplete or incorrect, so important financial information still needs careful review.</p>
-<h2 id="heading-13-a-new-role-for-accountants" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>A New Role for Accountants</span><a href="#heading-13-a-new-role-for-accountants" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
-            <i data-lucide="hash" class="h-4 w-4 inline"></i>
-          </a>
-        </h2>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Rather than replacing every accountant, AI is more likely to change the profession. Accountants who use AI tools can spend less time on routine data entry and more time advising clients, analyzing results, and solving complex problems. Their work may become more strategic and focused on communication and decision-making.</p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">Businesses will still need safeguards, too. Financial data is sensitive, and AI tools must be used with attention to privacy, security, accuracy, and applicable regulations.</p>
-<h2 id="heading-16-the-bottom-line" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>The Bottom Line</span><a href="#heading-16-the-bottom-line" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
-            <i data-lucide="hash" class="h-4 w-4 inline"></i>
-          </a>
-        </h2>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">AI can automate parts of accounting, but it is not a complete substitute for human expertise. The strongest approach is often a combination: let AI handle repetitive work while accountants check the results and provide context, judgment, and advice. The future of accounting is less about people versus machines and more about how they can work together.</p>
+<p class="leading-relaxed my-3 text-[var(--text-main)] ">• Fixed Housing (Rent &amp; Shared Utilities): $650 / month
+• Meal Plan &amp; Groceries: $300 / month
+• Textbooks &amp; Academic Supplies: $80 / month
+• Tech &amp; Subscriptions: $20 / month
+• Leisure &amp; Activities: $100 / month
+• Monthly Savings Target: $100 / month</p>
 
       </article>
 
@@ -974,8 +1101,15 @@
       Prism.highlightAll();
     }
 
+    function scrollSubpageCarousel(trackId, dir) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
+      track.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
-    const allDatabases = {};
+    const allDatabases = {"97efa86c-79b8-42c2-b0b6-fd80302e083b":{"id":"97efa86c-79b8-42c2-b0b6-fd80302e083b","title":"Student Expenses \u0026 Budget Ledger","views":[{"id":"58da7ac3-5665-4075-820b-b8d849329b2a","name":"Spending Breakdown (Chart View)","layout":"chart"},{"id":"0670cbb1-02de-44ed-b98b-0fd11c078a2c","name":"All Transactions \u0026 Total Spend","layout":"table"}],"properties":[{"id":"title","name":"Transaction / Item","type":"title","config":{"options":[]}},{"id":"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49","name":"Amount ($)","type":"number","config":{"options":[]}},{"id":"prop_01404533-ae24-43e7-b126-57fbdee1b9c3","name":"Expense Category","type":"select","config":{"options":[{"id":"housing","name":"Rent \u0026 Housing","color":"blue"},{"id":"food","name":"Food \u0026 Groceries","color":"green"},{"id":"textbooks","name":"Textbooks \u0026 Supplies","color":"purple"},{"id":"tech","name":"Tech \u0026 Subscriptions","color":"orange"},{"id":"leisure","name":"Personal \u0026 Leisure","color":"pink"},{"id":"income","name":"Allowance \u0026 Income","color":"emerald"}]}},{"id":"prop_2313d83f-6bdc-4603-8811-f4940a69fc45","name":"Type","type":"select","config":{"options":[{"id":"expense","name":"Expense","color":"red"},{"id":"income","name":"Income","color":"green"}]}},{"id":"prop_15d954de-f724-4d22-a61c-4d54f6274515","name":"Date","type":"date","config":{"options":[]}},{"id":"prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f","name":"Payment Method","type":"select","config":{"options":[{"id":"debit","name":"Debit Card","color":"blue"},{"id":"campus_card","name":"Campus Meal Card","color":"purple"},{"id":"credit","name":"Credit Card","color":"orange"},{"id":"bank","name":"Bank Transfer","color":"green"}]}},{"id":"prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6","name":"Status","type":"status","config":{"options":[{"id":"paid","name":"Paid","color":"green"},{"id":"pending","name":"Pending","color":"yellow"},{"id":"scheduled","name":"Scheduled","color":"blue"}]}}],"rows":[{"id":"e7fc6316-ff38-4bed-b118-52615f56f233","title":"Off-Campus Rent \u0026 Shared Utilities","icon":{"type":"emoji","value":"🏠"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":650,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"housing","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-01","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"bank","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Off-Campus Rent \u0026 Shared Utilities","name":"Off-Campus Rent \u0026 Shared Utilities"}},{"id":"18d1ac69-be22-4546-be3c-982c9a7643c4","title":"Campus Dining Hall \u0026 Meal Plan","icon":{"type":"emoji","value":"🥗"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":300,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"food","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-03","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"campus_card","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Campus Dining Hall \u0026 Meal Plan","name":"Campus Dining Hall \u0026 Meal Plan"}},{"id":"ec0c2b60-ca41-488e-81be-27617cda9e21","title":"CS 201 Algorithm Design Textbook","icon":{"type":"emoji","value":"📘"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":85,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"textbooks","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-04","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"debit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"CS 201 Algorithm Design Textbook","name":"CS 201 Algorithm Design Textbook"}},{"id":"5fbf4912-ae64-4cfa-8da4-450d9f02d139","title":"Spotify Student \u0026 Cloud AI Subscription","icon":{"type":"emoji","value":"🎵"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":16,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"tech","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-05","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"credit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Spotify Student \u0026 Cloud AI Subscription","name":"Spotify Student \u0026 Cloud AI Subscription"}},{"id":"a7d3e838-ba44-4a95-97d8-c44f0078ee3f","title":"Weekly Groceries \u0026 Study Snacks","icon":{"type":"emoji","value":"🍎"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":75,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"food","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"expense","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-07","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"debit","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Weekly Groceries \u0026 Study Snacks","name":"Weekly Groceries \u0026 Study Snacks"}},{"id":"76f04cbf-c35a-4956-bbe6-1f8466833df1","title":"Monthly Academic Scholarship / Allowance","icon":{"type":"emoji","value":"💵"},"values":{"prop_bd9dda02-5afb-4b80-b196-d81ed9d70c49":1200,"prop_01404533-ae24-43e7-b126-57fbdee1b9c3":"income","prop_2313d83f-6bdc-4603-8811-f4940a69fc45":"income","prop_15d954de-f724-4d22-a61c-4d54f6274515":"2026-11-01","prop_f324cecb-9ab1-4ba8-b8e1-fe44bcade28f":"bank","prop_c4ce2438-6491-47c1-8bab-37dd6bfc57c6":"paid","title":"Monthly Academic Scholarship / Allowance","name":"Monthly Academic Scholarship / Allowance"}}]}};
     const isInteractiveDb = true;
 
     const COLOR_MAP = {

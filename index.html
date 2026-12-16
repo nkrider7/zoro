@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What the fuck</title>
-  <meta name="description" content="My Portfolio - Published with SoulSpace">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8D%91</text></svg>">
-  <meta property="og:title" content="What the fuck">
-  <meta property="og:description" content="My Portfolio - Published with SoulSpace">
+  <title>Github page x Soulspace</title>
+  <meta name="description" content="Student Dashboard - Published with SoulSpace">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A4%AF</text></svg>">
+  <meta property="og:title" content="Github page x Soulspace">
+  <meta property="og:description" content="Student Dashboard - Published with SoulSpace">
   <meta property="og:type" content="article">
   <meta name="generator" content="SoulSpace GitHub Pages Engine">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -394,6 +394,14 @@
       fill: var(--ghost-eye);
     }
 
+    .subpages-carousel-track {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .subpages-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Active TOC item highlight */
     .active-toc {
       background-color: rgba(99, 102, 241, 0.12) !important;
@@ -410,22 +418,19 @@
 
   <!-- Mobile Backdrop Overlay -->
   
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200 hidden opacity-0 pointer-events-none md:hidden"></div>
+  
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
+    <aside id="guest-sidebar" class="fixed md:sticky top-0 left-0 h-screen w-72 md:w-64 shrink-0 flex flex-col border-r border-[var(--border-color)] bg-[var(--bg-sidebar)] select-none transition-transform duration-200 ease-in-out z-50 md:z-30 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
 
-  <!-- Main Canvas Area -->
-  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
-    
-    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
-    <header class="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
-      <!-- Left: Sidebar Toggle or Brand Logo -->
-      <div class="flex items-center gap-2 min-w-0 justify-self-start">
-        
-          <a href="https://www.soularise.space/" class="flex items-center gap-2 min-w-0 no-underline group" title="Soul Space">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg group-hover:bg-[var(--bg-accent)] transition-colors">
-              <span class="pointer-events-none flex items-center justify-center">
-                <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
+      <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
+      <div class="flex h-12 shrink-0 items-center justify-between border-b border-[var(--border-color)] px-3.5 bg-[var(--bg-sidebar)]">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="https://www.soularise.space/" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-accent)] transition-colors" title="Soul Space">
+            <span class="pointer-events-none flex items-center justify-center">
+              <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
   <defs>
     <linearGradient id="ghost-ring" x1="-201" y1="0" x2="201" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563EB" />
@@ -451,12 +456,154 @@
     <path class="soulspace-ghost-body" d="M 373.2 112.5 C 375.2 132.8, 381.4 139.0, 401.7 143.9 C 381.4 148.8, 375.2 155.0, 373.2 175.3 C 371.2 155.0, 365.0 148.8, 344.7 143.9 C 365.0 139.0, 371.2 132.8, 373.2 112.5 Z" />
   </g>
 </svg>
-              </span>
             </span>
-            
-              <span class="text-xs font-semibold tracking-tight text-[var(--text-main)] truncate hidden sm:inline">Soul Space</span>
-            
           </a>
+          
+            <span class="text-xs font-semibold tracking-tight text-[var(--text-main)] truncate">Soul Space</span>
+          
+        </div>
+        <button onclick="toggleSidebar()" class="h-7 w-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Collapse sidebar">
+          <i data-lucide="chevrons-left" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      
+
+      <!-- Minimal Document Item (when no subpages exist) -->
+      
+
+      <!-- Document Pages Hierarchy (When subpages exist) -->
+      
+        <div class="p-2 border-b border-[var(--border-color)] space-y-1">
+          <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
+            <span>PAGES</span>
+            <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
+              8
+            </span>
+          </div>
+
+          <!-- Main Document Item -->
+          <a href="index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors truncate no-underline bg-[var(--bg-card)] font-semibold text-[var(--text-main)] shadow-xs border border-[var(--border-color)]">
+            <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+              <i data-lucide="ChessRook" class="h-3.5 w-3.5 shrink-0"></i>
+            </div>
+            <span class="truncate">Student Dashboard</span>
+          </a>
+
+          <!-- Nested Subpages -->
+          <div class="ml-2 pl-2 border-l border-[var(--border-color)] space-y-0.5">
+            
+                <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Eraser" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Academic Hub</span>
+                </a>
+              
+                <a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="CornerDownLeft" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Exam Center</span>
+                </a>
+              
+                <a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Croissant" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Project Hub</span>
+                </a>
+              
+                <a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    💼
+                  </div>
+                  <span class="truncate">Career &amp; Growth</span>
+                </a>
+              
+                <a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    💰
+                  </div>
+                  <span class="truncate">Student Finance</span>
+                </a>
+              
+                <a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    🧠
+                  </div>
+                  <span class="truncate">Knowledge Library</span>
+                </a>
+              
+                <a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1 text-xs transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    🎯
+                  </div>
+                  <span class="truncate">Personal Productivity</span>
+                </a>
+              
+          </div>
+        </div>
+      
+
+      <!-- Table of Contents (or Database Table Content) -->
+      <div class="flex-1 overflow-y-auto px-2 py-3 space-y-1">
+        
+      </div>
+
+      <!-- Bottom SoulSpace Branding & Theme Toggle -->
+      <div class="shrink-0 border-t border-[var(--border-color)] px-3 py-2.5 bg-[var(--bg-sidebar)] flex items-center justify-between gap-2">
+        <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+            <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
+  <defs>
+    <linearGradient id="ghost-ring" x1="-201" y1="0" x2="201" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="35%" stop-color="#4F46E5" />
+      <stop offset="70%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#C026D3" />
+    </linearGradient>
+    <path id="ghost-ring-shape" fill-rule="evenodd" d="M -201 0 A 201 55.5 0 1 0 201 0 A 201 55.5 0 1 0 -201 0 Z M -164 -5.5 A 163.5 35.5 0 1 1 163 -5.5 A 163.5 35.5 0 1 1 -164 -5.5 Z" />
+    <clipPath id="ghost-ring-clip">
+      <rect x="-145" y="10" width="290" height="90" />
+    </clipPath>
+  </defs>
+  <g transform="translate(256 258) scale(1.14) translate(-256 -258)">
+    <g transform="translate(257.5 266) rotate(-15.6)">
+      <use href="#ghost-ring-shape" fill="url(#ghost-ring)" />
+    </g>
+    <path class="soulspace-ghost-body" d="M 244.5 126.5 C 305.5 119.5, 353.5 162.0, 360.5 223.0 L 376.2 332.5 C 378.8 352.5, 365.5 367.2, 347.5 368.8 C 332.2 370.2, 319.8 359.5, 312.8 349.0 C 309.5 344.2, 305.2 344.8, 303.2 350.0 C 297.2 365.8, 282.5 380.2, 263.0 382.0 C 243.5 383.8, 227.5 371.5, 220.2 358.0 C 217.5 353.0, 213.2 353.5, 210.8 358.8 C 204.8 372.0, 193.5 385.0, 177.5 386.5 C 159.5 388.2, 148.2 373.8, 146.5 354.0 L 139.2 248.5 C 134.5 186.5, 183.5 133.5, 244.5 126.5 Z" />
+    <circle class="soulspace-ghost-eye" cx="205.8" cy="239.1" r="28.6" />
+    <circle class="soulspace-ghost-eye" cx="295.4" cy="227.8" r="28.6" />
+    <g transform="translate(257.5 266) rotate(-15.6)" clip-path="url(#ghost-ring-clip)">
+      <use href="#ghost-ring-shape" fill="url(#ghost-ring)" />
+    </g>
+    <path class="soulspace-ghost-body" d="M 373.2 112.5 C 375.2 132.8, 381.4 139.0, 401.7 143.9 C 381.4 148.8, 375.2 155.0, 373.2 175.3 C 371.2 155.0, 365.0 148.8, 344.7 143.9 C 365.0 139.0, 371.2 132.8, 373.2 112.5 Z" />
+  </g>
+</svg>
+          </span>
+          <span class="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text-main)] truncate">Made with SoulSpace</span>
+        </a>
+        <button onclick="toggleTheme()" class="h-8 w-8 shrink-0 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] hover:bg-[var(--bg-accent)] flex items-center justify-center text-xs transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Toggle theme">
+          <span class="theme-icon-container">
+            <i data-lucide="moon" class="h-4 w-4"></i>
+          </span>
+        </button>
+      </div>
+    </aside>
+  
+
+  <!-- Main Canvas Area -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
+    
+    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
+    <header class="sticky top-0 z-20 border-b border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
+      <!-- Left: Sidebar Toggle or Brand Logo -->
+      <div class="flex items-center gap-2 min-w-0 justify-self-start">
+        
+          <button id="sidebar-toggle-btn" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
+            <i data-lucide="panel-left-open" class="h-4 w-4"></i>
+          </button>
         
       </div>
 
@@ -465,9 +612,9 @@
         
         <div class="flex items-center gap-1.5 min-w-0">
           <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-            🏵️
+            <i data-lucide="ChessRook" class="h-3.5 w-3.5 shrink-0"></i>
           </div>
-          <span class="text-xs sm:text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">My Portfolio</span>
+          <span class="text-xs sm:text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Student Dashboard</span>
         </div>
       </div>
 
@@ -492,7 +639,7 @@
       <div id="floating-toc-root" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 flex flex-row-reverse items-center select-none group pointer-events-auto">
         <!-- 1. Sleek Vertical Dashes Indicator (Right edge) -->
         <div id="floating-toc-dashes" class="flex flex-col items-end gap-1.5 py-2 px-1.5 cursor-pointer rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Table of contents" onclick="toggleFloatingToc()">
-          <div data-toc-dash="heading-2-hey-i-m-narendra-nishad" onclick="event.stopPropagation(); scrollToHeading('heading-2-hey-i-m-narendra-nishad')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-4-about-me" onclick="event.stopPropagation(); scrollToHeading('heading-4-about-me')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-7-currently-building" onclick="event.stopPropagation(); scrollToHeading('heading-7-currently-building')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-8-soulspace" onclick="event.stopPropagation(); scrollToHeading('heading-8-soulspace')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-2 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-13-let-s-connect" onclick="event.stopPropagation(); scrollToHeading('heading-13-let-s-connect')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
+          <div data-toc-dash="heading-0-write-a-code-in-the-single-line-of-code-student-command-center" onclick="event.stopPropagation(); scrollToHeading('heading-0-write-a-code-in-the-single-line-of-code-student-command-center')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-3-workspace-navigation-hubs" onclick="event.stopPropagation(); scrollToHeading('heading-3-workspace-navigation-hubs')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-14-today-s-tasks-urgent-priorities" onclick="event.stopPropagation(); scrollToHeading('heading-14-today-s-tasks-urgent-priorities')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-15-upcoming-exams-assessments" onclick="event.stopPropagation(); scrollToHeading('heading-15-upcoming-exams-assessments')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-17-coursework-assignment-pipeline" onclick="event.stopPropagation(); scrollToHeading('heading-17-coursework-assignment-pipeline')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-18-daily-habits-study-streak" onclick="event.stopPropagation(); scrollToHeading('heading-18-daily-habits-study-streak')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-20-executive-summary" onclick="event.stopPropagation(); scrollToHeading('heading-20-executive-summary')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div><div data-toc-dash="heading-22-key-takeaways" onclick="event.stopPropagation(); scrollToHeading('heading-22-key-takeaways')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-2 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
         </div>
 
         <!-- 2. Minimal Expanded Outline Card -->
@@ -505,15 +652,21 @@
           </div>
           <div id="floating-toc-list" class="flex-1 overflow-y-auto space-y-px max-h-[50vh]">
             
-              <button data-toc-id="heading-2-hey-i-m-narendra-nishad" onclick="scrollToHeading('heading-2-hey-i-m-narendra-nishad')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block font-medium text-[var(--text-main)]">Hey, I’m Narendra Nishad.</button>
+              <button data-toc-id="heading-0-write-a-code-in-the-single-line-of-code-student-command-center" onclick="scrollToHeading('heading-0-write-a-code-in-the-single-line-of-code-student-command-center')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block font-medium text-[var(--text-main)]">Write a code in the single line of code.Student Command Center</button>
             
-              <button data-toc-id="heading-4-about-me" onclick="scrollToHeading('heading-4-about-me')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">About me</button>
+              <button data-toc-id="heading-3-workspace-navigation-hubs" onclick="scrollToHeading('heading-3-workspace-navigation-hubs')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Workspace Navigation Hubs</button>
             
-              <button data-toc-id="heading-7-currently-building" onclick="scrollToHeading('heading-7-currently-building')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Currently building</button>
+              <button data-toc-id="heading-14-today-s-tasks-urgent-priorities" onclick="scrollToHeading('heading-14-today-s-tasks-urgent-priorities')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Today&#039;s Tasks &amp; Urgent Priorities</button>
             
-              <button data-toc-id="heading-8-soulspace" onclick="scrollToHeading('heading-8-soulspace')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-5 text-[11px]">SoulSpace</button>
+              <button data-toc-id="heading-15-upcoming-exams-assessments" onclick="scrollToHeading('heading-15-upcoming-exams-assessments')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Upcoming Exams &amp; Assessments</button>
             
-              <button data-toc-id="heading-13-let-s-connect" onclick="scrollToHeading('heading-13-let-s-connect')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Let’s connect</button>
+              <button data-toc-id="heading-17-coursework-assignment-pipeline" onclick="scrollToHeading('heading-17-coursework-assignment-pipeline')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Coursework &amp; Assignment Pipeline</button>
+            
+              <button data-toc-id="heading-18-daily-habits-study-streak" onclick="scrollToHeading('heading-18-daily-habits-study-streak')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Daily Habits &amp; Study Streak</button>
+            
+              <button data-toc-id="heading-20-executive-summary" onclick="scrollToHeading('heading-20-executive-summary')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-3.5">Executive Summary</button>
+            
+              <button data-toc-id="heading-22-key-takeaways" onclick="scrollToHeading('heading-22-key-takeaways')" class="w-full text-left rounded-md px-2 py-1 text-[11.5px] leading-snug text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer truncate block pl-5 text-[11px]">Key Takeaways</button>
             
           </div>
         </div>
@@ -528,14 +681,14 @@
       
       <!-- Page Icon Overlapping Banner -->
       
-        <div class="relative z-10 w-fit mb-4 mx-auto select-none">
-          <span class="inline-flex items-center justify-center leading-none select-none text-[3.75rem] sm:text-[4rem]" style="font-size: 59px;">🏵️</span>
+        <div class="relative z-10 w-fit mb-4  select-none">
+          <i data-lucide="ChessRook" class="h-16 w-16 sm:h-18 sm:w-18 text-[var(--text-main)]"></i>
         </div>
       
 
       <!-- Title & Metadata -->
-      <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 text-center">
-        My Portfolio
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 ">
+        Student Dashboard
       </h1>
       
       
@@ -544,53 +697,136 @@
 
       <!-- Article Body -->
       <article class="space-y-2 text-[var(--text-main)] text-sm sm:text-base leading-relaxed">
-        <p class="leading-relaxed my-3 text-[var(--text-main)] text-center"><a href="https://www.linkedin.com/in/narendra-nishad/" target="_blank" rel="noopener noreferrer" style="height:44px;padding:0 10px;" class="inline-flex items-center gap-1.5 mx-0.5 rounded-md border-transparent bg-transparent hover:bg-[var(--bg-accent)]/60 text-[var(--text-main)] border text-xs font-medium transition-colors no-underline align-middle">
-          <img src="https://www.google.com/s2/favicons?domain=linkedin.com&amp;sz=64" alt="" style="width:23px;height:23px;" class="rounded-xs shrink-0" />
-          <span>linkedin.com</span>
-        </a><a href="https://www.instagram.com/p/Dgc83DOyMjP/" target="_blank" rel="noopener noreferrer" style="height:44px;padding:0 10px;" class="inline-flex items-center gap-1.5 mx-0.5 rounded-md border-transparent bg-transparent hover:bg-[var(--bg-accent)]/60 text-[var(--text-main)] border text-xs font-medium transition-colors no-underline align-middle">
-          <img src="https://static.cdninstagram.com/rsrc.php/yw/r/icwX0xAk0pz.webp" alt="" style="width:23px;height:23px;" class="rounded-xs shrink-0" />
-          <span>instagram.com</span>
-        </a> </p>
-<div class="h-2"></div>
-<h1 id="heading-2-hey-i-m-narendra-nishad" class="text-2xl sm:text-3xl font-bold mt-8 mb-4 tracking-tight text-[var(--text-main)] group text-center">
-          <span>Hey, I’m Narendra Nishad.</span><a href="#heading-2-hey-i-m-narendra-nishad" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+        <h1 id="heading-0-write-a-code-in-the-single-line-of-code-student-command-center" class="text-2xl sm:text-3xl font-bold mt-8 mb-4 tracking-tight text-[var(--text-main)] group ">
+          <span>Write a code in the single line of code.Student Command Center</span><a href="#heading-0-write-a-code-in-the-single-line-of-code-student-command-center" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h1>
-<p class="leading-relaxed  text-[var(--text-main)] bn-bg-blue bn-block-bg rounded-lg px-4 py-2.5 my-2.5 text-center">I’m a developer and indie founder from India. I’m building <strong>SoulSpace</strong>, a personal workspace where you can take notes, organize projects, and automate repetitive work.</p>
-<h2 id="heading-4-about-me" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group text-center">
-          <span>About me</span><a href="#heading-4-about-me" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+<p class="leading-relaxed my-3 text-[var(--text-main)] "><em>&quot;Success is the sum of small efforts, repeated day in and day out.&quot; — Robert Collier</em></p>
+<p class="leading-relaxed my-3 text-[var(--text-main)] ">Welcome to your all-in-one Academic &amp; Productivity OS. Use the quick hubs below to navigate between your semester courses, upcoming exam preparations, active coursework, finances, and daily habits.</p>
+<h2 id="heading-3-workspace-navigation-hubs" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Workspace Navigation Hubs</span><a href="#heading-3-workspace-navigation-hubs" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<p class="leading-relaxed  text-[var(--text-main)] bn-bg-orange bn-block-bg rounded-lg px-4 py-2.5 my-2.5 text-center">I’m a solo developer who enjoys taking an idea from a rough sketch to a working product. I’m especially interested in how people capture ideas, find them again, and turn them into something they can act on.</p>
-<p class="leading-relaxed  text-[var(--text-main)] bn-bg-yellow bn-block-bg rounded-lg px-4 py-2.5 my-2.5 text-center">That’s what led me to build SoulSpace. I wanted a workspace where a research note, the project it belongs to, and the tools that help move it forward could all live together.</p>
-<h2 id="heading-7-currently-building" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>Currently building</span><a href="#heading-7-currently-building" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+<div class="my-6 border-t border-[var(--border-color)] pt-4">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[11px] uppercase font-semibold text-[var(--text-muted)] tracking-wider">Subpages</span>
+              <span class="rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-muted)]">7</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5">
+              <a href="pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="eraser" class="h-7 w-7 shrink-0"></i></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Academic Hub</span>
+              </div>
+            </a><a href="pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="corner-down-left" class="h-7 w-7 shrink-0"></i></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Exam Center</span>
+              </div>
+            </a><a href="pages/e899d826-f4fa-4055-afae-f872881ca444.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#E5DCFC">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><i data-lucide="croissant" class="h-7 w-7 shrink-0" style="color:#6700C7"></i></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Project Hub</span>
+              </div>
+            </a><a href="pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💼</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Career &amp; Growth</span>
+              </div>
+            </a><a href="pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">💰</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Student Finance</span>
+              </div>
+            </a><a href="pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors bg-[var(--bg-muted)]/35 group-hover:bg-[var(--bg-muted)]/60">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🧠</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Knowledge Library</span>
+              </div>
+            </a><a href="pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" class="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-left transition-all duration-200 hover:border-[var(--text-dim)] hover:shadow-md no-underline ">
+              <div class="relative w-full overflow-hidden border-b border-[var(--border-color)]/60 h-20 sm:h-22"><div class="flex h-full w-full items-center justify-center transition-colors " style="background-color:#0EA5E9">
+                  <span class="text-2xl sm:text-3xl transition-transform duration-300 group-hover:scale-105 flex items-center justify-center"><span class="leading-none select-none">🎯</span></span>
+                </div></div>
+              <div class="flex items-center gap-2 px-3 py-2.5 min-w-0 bg-[var(--bg-card)]">
+                
+                <span class="truncate text-xs sm:text-sm font-medium text-[var(--text-main)] tracking-tight">Personal Productivity</span>
+              </div>
+            </a>
+            </div>
+          </div>
+<ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
+<li class=""><strong>Academic Hub </strong>— Courses, syllabus outlines, faculty directory, and class notes</li>
+</ul>
+<div class="h-2"></div>
+<ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
+<li class=""><strong>Exam Center </strong>— Exam countdowns, 3-stage revision cycles, and practice tests</li>
+<li class=""><strong>Project Hub </strong>— Term papers, team collaborations, and milestone roadmaps</li>
+<li class=""><strong>Personal Productivity </strong>— Daily planner, study habit streaks, and goal trackers</li>
+<li class=""><strong>Knowledge Library </strong>— Concept repositories, flashcards, and reading summaries</li>
+<li class=""><strong>Student Finance </strong>— Monthly budget, expense graph views, and total spend calculation</li>
+<li class=""><strong>Career &amp; Growth </strong>— Internship pipeline, resume assets, and skill certifications</li>
+</ul>
+<h2 id="heading-14-today-s-tasks-urgent-priorities" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Today&#039;s Tasks &amp; Urgent Priorities</span><a href="#heading-14-today-s-tasks-urgent-priorities" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h2>
-<h3 id="heading-8-soulspace" class="text-lg sm:text-xl font-semibold mt-6 mb-2 tracking-tight text-[var(--text-main)] group ">
-          <span>SoulSpace</span><a href="#heading-8-soulspace" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+<h2 id="heading-15-upcoming-exams-assessments" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Upcoming Exams &amp; Assessments</span><a href="#heading-15-upcoming-exams-assessments" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+            <i data-lucide="hash" class="h-4 w-4 inline"></i>
+          </a>
+        </h2>
+<div id="db-view-27caa07e-bb20-4ee6-b641-993cc142eb9f" class="my-8" data-database-id="27caa07e-bb20-4ee6-b641-993cc142eb9f"></div>
+<h2 id="heading-17-coursework-assignment-pipeline" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Coursework &amp; Assignment Pipeline</span><a href="#heading-17-coursework-assignment-pipeline" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+            <i data-lucide="hash" class="h-4 w-4 inline"></i>
+          </a>
+        </h2>
+<h2 id="heading-18-daily-habits-study-streak" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Daily Habits &amp; Study Streak</span><a href="#heading-18-daily-habits-study-streak" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+            <i data-lucide="hash" class="h-4 w-4 inline"></i>
+          </a>
+        </h2>
+<div id="db-view-8411c74a-8ac3-45fb-9580-2b93a2a3c18d" class="my-8" data-database-id="8411c74a-8ac3-45fb-9580-2b93a2a3c18d"></div>
+<h2 id="heading-20-executive-summary" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
+          <span>Executive Summary</span><a href="#heading-20-executive-summary" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
+            <i data-lucide="hash" class="h-4 w-4 inline"></i>
+          </a>
+        </h2>
+<p class="leading-relaxed my-3 text-[var(--text-main)] ">Student Dashboard — SoulSpace Student Pro aapka all-in-one Academic &amp; Productivity Command Center hai. Yeh aapki course management, exam preparation, term projects, personal finance tracking, aur career readiness ko ek single launchpad me integrate karta hai.</p>
+<h3 id="heading-22-key-takeaways" class="text-lg sm:text-xl font-semibold mt-6 mb-2 tracking-tight text-[var(--text-main)] group ">
+          <span>Key Takeaways</span><a href="#heading-22-key-takeaways" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
             <i data-lucide="hash" class="h-4 w-4 inline"></i>
           </a>
         </h3>
-<p class="leading-relaxed my-3 text-[var(--text-main)] "><strong>A second brain for notes, projects, AI, and local automation.</strong></p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">SoulSpace gives you one place to collect research, write notes, organize projects, and build workflows. I’m building it with support for local AI models so you can use AI alongside your work.</p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">The beta is available to try. Right now, I’m refining the experience, gathering feedback, and figuring out where SoulSpace fits best into people’s daily work.</p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] "><a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline decoration-indigo-400/40">Try the beta</a> · <a href="https://github.com/nkrider7/soul-space" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline decoration-indigo-400/40">View on GitHub</a></p>
-<h2 id="heading-13-let-s-connect" class="text-xl sm:text-2xl font-bold mt-7 mb-3 tracking-tight text-[var(--text-main)] group ">
-          <span>Let’s connect</span><a href="#heading-13-let-s-connect" class="inline-flex align-middle w-0 overflow-hidden group-hover:w-5 group-hover:ml-2 opacity-0 group-hover:opacity-60 text-[var(--text-muted)] hover:text-[var(--text-main)] text-sm no-underline transition-opacity" aria-label="Permalink">
-            <i data-lucide="hash" class="h-4 w-4 inline"></i>
-          </a>
-        </h2>
-<p class="leading-relaxed my-3 text-[var(--text-main)] ">I’m happy to hear from people building productivity tools, exploring local AI, or trying SoulSpace. If you’ve tried the beta, I’d love to hear what you used it for and where you got stuck.</p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] "><a href="https://www.linkedin.com/in/narendra-nishad/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline decoration-indigo-400/40">LinkedIn</a> · <a href="https://github.com/nkrider7" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline decoration-indigo-400/40">GitHub</a> · <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline decoration-indigo-400/40">SoulSpace</a></p>
-<p class="leading-relaxed my-3 text-[var(--text-main)] "><a href="pages/5948469b-25f9-48c8-ba14-5cb299ad8bfe.html" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[var(--bg-muted)] hover:bg-[var(--bg-accent)] text-[var(--text-main)] border border-[var(--border-color)] text-xs font-medium transition-colors no-underline">
-          <span class="shrink-0 text-xs">📟</span>
-          <span>Write A Good Blog </span>
-        </a> </p>
-<div class="h-2"></div>
+<ul class="list-disc pl-6 space-y-1.5 my-3 text-[var(--text-main)]">
+<li class=""><strong>Academic &amp; Exam Prep:</strong> Class notes, syllabus outlines, countdown timers, aur structured 3-stage revision cycles ke liye organized space milta hai.</li>
+<li class=""><strong>Project &amp; Task Management:</strong> Active term papers, team collaborations, urgent priorities, aur assignment deadlines ko easily track karta hai.</li>
+<li class=""><strong>Personal &amp; Financial Growth:</strong> Daily habit/streak trackers, study planners, monthly budget tracking, aur expense analytics included hain.</li>
+<li class=""><strong>Career Development:</strong> Internship applications track karne, resume building, aur skill certifications ke liye dedicated pipelines provide karta hai.
+
+document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;).forEach((el, i) =&gt; console.log(i, el.getAttribute(&#039;style&#039;), el.querySelector(&#039;svg&#039;)?.getAttribute(&#039;style&#039;), getComputedStyle(el).backgroundColor));</li>
+</ul>
 
       </article>
 
@@ -976,8 +1212,15 @@
       Prism.highlightAll();
     }
 
+    function scrollSubpageCarousel(trackId, dir) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+      const delta = Math.max(200, Math.round(track.clientWidth * 0.75)) * dir;
+      track.scrollBy({ left: delta, behavior: 'smooth' });
+    }
+
     // 6. Interactive Database Engine (Notion / SoulSpace Quality)
-    const allDatabases = {};
+    const allDatabases = {"27caa07e-bb20-4ee6-b641-993cc142eb9f":{"id":"27caa07e-bb20-4ee6-b641-993cc142eb9f","title":"Exam \u0026 Assessment Tracker","views":[{"id":"3126752a-8c60-4d68-8b96-2ffcd8d89b66","name":"Upcoming Exams Schedule","layout":"table"},{"id":"eec469e7-fb20-4ee1-89c0-beed9f2b9e92","name":"Preparation Stages","layout":"board"},{"id":"30db1955-8e43-4ab7-9a3e-ecafc2dc8327","name":"Calendar view","layout":"calendar"},{"id":"2e4d0cd5-0873-4b29-8575-0b82f6a9584c","name":"Chart","layout":"chart"},{"id":"6f959d34-c7e7-40e8-abe1-ad62aad25994","name":"List view","layout":"list"}],"properties":[{"id":"title","name":"Exam Name","type":"title","config":{"options":[]}},{"id":"prop_6919bf99-0016-4344-9d20-0919a77e9b16","name":"Subject Code","type":"text","config":{"options":[]}},{"id":"prop_7781b41a-3711-4c10-9313-b90c302c24bb","name":"Exam Date","type":"date","config":{"options":[]}},{"id":"prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec","name":"Exam Type","type":"select","config":{"options":[{"id":"midterm","name":"Midterm Exam","color":"orange"},{"id":"final","name":"Final Examination","color":"red"},{"id":"quiz","name":"Quiz / Assessment","color":"blue"},{"id":"lab_practical","name":"Lab Practical","color":"purple"}]}},{"id":"prop_65e07be0-4673-4a13-a683-b1b9454fd41d","name":"Readiness Status","type":"status","config":{"options":[{"id":"not_started","name":"Not Started","color":"gray"},{"id":"reviewing","name":"Reviewing Syllabus","color":"yellow"},{"id":"practice_tests","name":"Practice Tests","color":"purple"},{"id":"ready","name":"Ready \u0026 Confident","color":"green"}]}},{"id":"prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484","name":"Grade Weight (%)","type":"number","config":{"options":[]}},{"id":"prop_200757bf-523f-496a-83d4-f2f719d4eb1d","name":"Target Score","type":"number","config":{"options":[]}},{"id":"prop_431794c1-b837-49a8-be66-faeb3429bb75","name":"Button","type":"button","icon":"play","config":{"buttonLabel":"Button","buttonColor":"purple","buttonStyle":"solid","buttonActions":[{"type":"show_confirmation","confirmationTitle":"Are you sure?","confirmationMessage":"Do you want to proceed with {{title}}?","id":"act_1796749750385_v6dw"}],"buttonIcon":"none","buttonDisableAfterClick":true,"buttonDisabledBehavior":"disable","buttonDisabledLabel":"Done","buttonDisabledColor":"blue","buttonDisabledIcon":"check","buttonLoadingLabel":"runnly","options":[]}},{"id":"prop_f4fde7f1-60e2-4f50-96d4-ba337a679d41","name":"Date","type":"date","icon":"calendar","config":{"options":[]}}],"rows":[{"id":"2efc0ac3-9cba-4af9-a679-f720bc9f415e","title":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming","icon":{"type":"emoji","value":"💻"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"CS-201","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-20 -\u003e 2026-11-28","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"midterm","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"reviewing","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":30,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":95,"prop_431794c1-b837-49a8-be66-faeb3429bb75":{"clickedAt":1796749754473},"prop_f4fde7f1-60e2-4f50-96d4-ba337a679d41":"2026-12-08T12:00 -\u003e 2026-12-25T12:00","title":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming","name":"CS 201 Midterm: Graph Algorithms \u0026 Dynamic Programming"}},{"id":"9966772a-dd40-48dc-9718-b48aded1c971","title":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps","icon":{"type":"emoji","value":"📐"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"MATH-240","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-26","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"midterm","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"practice_tests","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":25,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":98,"title":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps","name":"MATH 240 Midterm 2: Vector Spaces \u0026 Linear Maps"}},{"id":"2ef6fd4d-1220-495a-a6c3-9724e7c8a29c","title":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition","icon":{"type":"emoji","value":"📊"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"ECON-101","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-11-18","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"quiz","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"ready","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":15,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":100,"title":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition","name":"ECON 101 Quiz 3: Monopoly \u0026 Perfect Competition"}},{"id":"a961885a-6567-4b5d-ba81-e415d5fc0a45","title":"PHYS 150 Comprehensive Final Exam","icon":{"type":"emoji","value":"⚡"},"values":{"prop_6919bf99-0016-4344-9d20-0919a77e9b16":"PHYS-150","prop_7781b41a-3711-4c10-9313-b90c302c24bb":"2026-12-14","prop_52f708c0-1bbf-4f95-8ec8-acd1a91acaec":"final","prop_65e07be0-4673-4a13-a683-b1b9454fd41d":"not_started","prop_f2d276c8-7b43-4589-b8d3-e2eb32ab5484":40,"prop_200757bf-523f-496a-83d4-f2f719d4eb1d":92,"title":"PHYS 150 Comprehensive Final Exam","name":"PHYS 150 Comprehensive Final Exam"}}]},"8411c74a-8ac3-45fb-9580-2b93a2a3c18d":{"id":"8411c74a-8ac3-45fb-9580-2b93a2a3c18d","title":"Daily Habit \u0026 Routine Tracker","views":[{"id":"5bc0d054-6733-4978-9c13-9edea23ee13e","name":"Daily Routine Matrix","layout":"table"}],"properties":[{"id":"title","name":"Routine Habit","type":"title","config":{"options":[]}},{"id":"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061","name":"Frequency","type":"select","config":{"options":[{"id":"daily","name":"Everyday","color":"blue"},{"id":"weekdays","name":"Weekdays Only","color":"green"},{"id":"weekly","name":"Weekly Target","color":"purple"}]}},{"id":"prop_3544c031-73ae-4bda-9e86-7499a7089902","name":"Category","type":"select","config":{"options":[{"id":"academic","name":"Deep Study","color":"blue"},{"id":"health","name":"Physical Health","color":"green"},{"id":"mindset","name":"Mindset \u0026 Reflection","color":"purple"},{"id":"skills","name":"Skill Building","color":"orange"}]}},{"id":"prop_a819f341-a9f8-4111-84a5-9b51740a4f50","name":"Target Duration","type":"text","config":{"options":[]}},{"id":"prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c","name":"Current Streak (Days)","type":"number","config":{"options":[]}}],"rows":[{"id":"11575bb8-19e5-4b96-8c51-9fac90b0bace","title":"Deep Focus Pomodoro Block (90 mins)","icon":{"type":"emoji","value":"⏱️"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"academic","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"90 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":18,"title":"Deep Focus Pomodoro Block (90 mins)","name":"Deep Focus Pomodoro Block (90 mins)"}},{"id":"9a401046-ccd6-4c25-8754-ff5020d440d9","title":"Active Recall \u0026 Flashcard Spaced Repetition","icon":{"type":"emoji","value":"🃏"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"academic","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"25 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":24,"title":"Active Recall \u0026 Flashcard Spaced Repetition","name":"Active Recall \u0026 Flashcard Spaced Repetition"}},{"id":"94b2b4db-790c-445c-bcbf-d6387a4ecaf5","title":"Gym Workout \u0026 Cardiovascular Training","icon":{"type":"emoji","value":"🏋️"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"weekdays","prop_3544c031-73ae-4bda-9e86-7499a7089902":"health","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"45 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":12,"title":"Gym Workout \u0026 Cardiovascular Training","name":"Gym Workout \u0026 Cardiovascular Training"}},{"id":"01e3d81a-92d5-48f9-97e9-fcc0b4c6a83f","title":"Read 15 Pages of Research or Non-Fiction","icon":{"type":"emoji","value":"📖"},"values":{"prop_b76e85a0-65df-4bda-a0ac-25d2a51b8061":"daily","prop_3544c031-73ae-4bda-9e86-7499a7089902":"mindset","prop_a819f341-a9f8-4111-84a5-9b51740a4f50":"20 min","prop_7a29b4b7-cc3a-47f0-8520-780a60fdc85c":30,"title":"Read 15 Pages of Research or Non-Fiction","name":"Read 15 Pages of Research or Non-Fiction"}}]}};
     const isInteractiveDb = true;
 
     const COLOR_MAP = {
