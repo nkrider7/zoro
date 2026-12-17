@@ -182,27 +182,43 @@
     }
 
     :root {
-      --bg-main: #BFB3FF;
-      --bg-sidebar: color-mix(in srgb, #BFB3FF 95%, #250082);
-      --bg-card: color-mix(in srgb, #BFB3FF 97%, #250082);
-      --bg-muted: color-mix(in srgb, #BFB3FF 90%, #250082);
-      --bg-accent: color-mix(in srgb, #BFB3FF 86%, #250082);
-      --border-color: color-mix(in srgb, #7637D4 100%, transparent);
-      --text-main: #250082;
-      --text-muted: color-mix(in srgb, #250082 68%, #BFB3FF);
+      --bg-main: #F5BBD6;
+      --bg-sidebar: color-mix(in srgb, #F5BBD6 95%, #551838);
+      --bg-card: color-mix(in srgb, #F5BBD6 97%, #551838);
+      --bg-muted: color-mix(in srgb, #F5BBD6 90%, #551838);
+      --bg-accent: color-mix(in srgb, #F5BBD6 86%, #551838);
+      --border-color: color-mix(in srgb, #D990B4 100%, transparent);
+      --border-subtle: color-mix(in srgb, #D990B4 50%, transparent);
+      --text-main: #551838;
+      --text-muted: color-mix(in srgb, #551838 68%, #F5BBD6);
+      --text-dim: color-mix(in srgb, #551838 52%, #F5BBD6);
+      --code-bg: color-mix(in srgb, #F5BBD6 94%, #551838);
+      --code-header-bg: color-mix(in srgb, #551838 3%, transparent);
+      --code-border: color-mix(in srgb, #D990B4 100%, transparent);
+      --code-text: #551838;
+      --code-muted: color-mix(in srgb, #551838 68%, #F5BBD6);
+      --code-btn-hover: color-mix(in srgb, #551838 7%, transparent);
     }
     html.dark {
-      --bg-main: #06002E;
-      --bg-sidebar: color-mix(in srgb, #06002E 95%, #D6D7FF);
-      --bg-card: color-mix(in srgb, #06002E 97%, #D6D7FF);
-      --bg-muted: color-mix(in srgb, #06002E 90%, #D6D7FF);
-      --bg-accent: color-mix(in srgb, #06002E 86%, #D6D7FF);
-      --border-color: color-mix(in srgb, #11084F 100%, transparent);
-      --text-main: #D6D7FF;
-      --text-muted: color-mix(in srgb, #D6D7FF 68%, #06002E);
+      --bg-main: #2E0614;
+      --bg-sidebar: color-mix(in srgb, #2E0614 95%, #FFDAEB);
+      --bg-card: color-mix(in srgb, #2E0614 97%, #FFDAEB);
+      --bg-muted: color-mix(in srgb, #2E0614 90%, #FFDAEB);
+      --bg-accent: color-mix(in srgb, #2E0614 86%, #FFDAEB);
+      --border-color: color-mix(in srgb, #54223E 36%, transparent);
+      --border-subtle: color-mix(in srgb, #54223E 18%, transparent);
+      --text-main: #FFDAEB;
+      --text-muted: color-mix(in srgb, #FFDAEB 68%, #2E0614);
+      --text-dim: color-mix(in srgb, #FFDAEB 52%, #2E0614);
+      --code-bg: color-mix(in srgb, #2E0614 94%, #FFDAEB);
+      --code-header-bg: color-mix(in srgb, #FFDAEB 3%, transparent);
+      --code-border: color-mix(in srgb, #54223E 36%, transparent);
+      --code-text: #FFDAEB;
+      --code-muted: color-mix(in srgb, #FFDAEB 68%, #2E0614);
+      --code-btn-hover: color-mix(in srgb, #FFDAEB 7%, transparent);
     }
-    :root, html.dark { --primary-color: #4800F0; }
-    html, body, h1, h2, h3, h4, h5, h6, p, li, td, th, button, input, select { font-family: "JetBrains Mono", monospace !important; }
+    :root, html.dark { --primary-color: #730E4A; }
+    html, body, h1, h2, h3, h4, h5, h6, p, li, td, th, button, input, select { font-family: "Google Sans Flex", sans-serif !important; }
 
     .bn-bg-gray { background-color: var(--bn-bg-gray) !important; }
     .bn-bg-brown { background-color: var(--bn-bg-brown) !important; }
@@ -478,22 +494,157 @@
 
   <!-- Mobile Backdrop Overlay -->
   
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 transition-opacity duration-200 opacity-0 pointer-events-none md:hidden"></div>
+  
 
   <!-- Left Guest Sidebar: Slide-over Drawer on Mobile (<md), Sticky Column on Desktop (>=md) -->
   
+    <div id="guest-sidebar-shell" class="shrink-0 md:z-30">
+    <aside id="guest-sidebar" aria-label="Page navigation" class="z-50 flex flex-col overflow-hidden rounded-2xl bg-[var(--bg-sidebar)] shadow-lg ring-1 ring-[var(--border-color)] select-none md:shadow-sm">
 
-  <!-- Main Canvas Area -->
-  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
-    
-    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
-    <header class="sticky top-0 z-20 bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
-      <!-- Left: Sidebar Toggle or Brand Logo -->
-      <div class="flex items-center gap-2 min-w-0 justify-self-start">
+      <!-- Top Brand Header -->
+      <div class="flex h-[3.25rem] shrink-0 items-center justify-between px-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="https://www.soularise.space/" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-accent)] transition-colors" title="Student">
+            <span class="pointer-events-none flex items-center justify-center">
+              <i data-lucide="Medal" class="h-5 w-5 text-[var(--text-main)] shrink-0"></i>
+            </span>
+          </a>
+          
+            <span class="text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Student</span>
+          
+        </div>
+        <button onclick="toggleSidebar()" class="h-7 w-7 rounded-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Collapse sidebar">
+          <i data-lucide="chevrons-left" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Sidebar Search Bar -->
+      <div class="px-2.5 pt-1 pb-2">
+        <div class="relative">
+          <i data-lucide="search" class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--text-dim)]"></i>
+          <input
+            id="sidebar-search-input"
+            type="search"
+            placeholder="Search pages..."
+            autocomplete="off"
+            oninput="filterSidebarSearch(this.value)"
+            class="h-8 w-full rounded-lg border border-[var(--border-color)] pl-8 pr-2.5 text-xs text-[var(--text-main)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--primary-color)] transition-colors"
+            style="background-color: color-mix(in srgb, var(--text-main) 6%, transparent);"
+            aria-label="Search pages and content"
+          />
+        </div>
+      </div>
+
+      <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5">
+      <div id="sidebar-search-results" class="hidden space-y-1 pb-3"></div>
+      <div id="sidebar-tree-container">
+
+      <!-- Minimal Document Item (when no subpages exist) -->
+      
+
+      <!-- Document Pages Hierarchy (When subpages exist) -->
+      
+        <div class="space-y-1.5 pb-2 pt-1">
+          <div class="text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider px-2 py-1 flex items-center justify-between">
+            <span>PAGES</span>
+            <span class="text-[10px] font-medium text-[var(--text-muted)] bg-[var(--bg-muted)] px-1.5 py-0.5 rounded-full">
+              8
+            </span>
+          </div>
+
+          <!-- Main Document Item -->
+          <a href="../index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+            <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+              <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
+            </div>
+            <span class="truncate">Student Dashboard</span>
+          </a>
+
+          <!-- Nested Subpages -->
+          <div class="ml-2 pl-1 space-y-0.5 mt-1">
+            
+                <a href="../pages/7d75795f-0a75-4c4d-96b5-d86f6de4e7bc.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline bg-[var(--bg-accent)] font-semibold text-[var(--text-main)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Sailboat" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Career &amp; Growth</span>
+                </a>
+              
+                <a href="../pages/be613593-4e79-4b3c-925b-f8200b4211d9.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="UserShield" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Student Finance</span>
+                </a>
+              
+                <a href="../pages/dc3306c0-28a3-4e20-868e-ce8b2aa1b26e.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Luggage" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Knowledge Library</span>
+                </a>
+              
+                <a href="../pages/f4c6cb1f-b1d3-4823-b878-f6b92047a1ac.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Cannabis" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Personal Productivity</span>
+                </a>
+              
+                <a href="../pages/e899d826-f4fa-4055-afae-f872881ca444.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="Croissant" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Project Hub</span>
+                </a>
+              
+                <a href="../pages/016b5b5e-1fa0-4f06-bd4e-46b761874b18.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="HandGrab" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Academic Hub</span>
+                </a>
+              
+                <a href="../pages/b3bb7b72-12a8-451d-a830-eb26692c1029.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)]">
+                  <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
+                    <i data-lucide="CornerDownLeft" class="h-3.5 w-3.5 shrink-0"></i>
+                  </div>
+                  <span class="truncate">Exam Center</span>
+                </a>
+              
+          </div>
+        </div>
+      
+
+      <!-- Table of Contents (or Database Table Content) -->
+      <div class="px-1 py-3 space-y-1">
         
-          <a href="https://www.soularise.space/" class="flex items-center gap-2 min-w-0 no-underline group" title="Soul Space">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg group-hover:bg-[var(--bg-accent)] transition-colors">
-              <span class="pointer-events-none flex items-center justify-center">
-                <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
+          <div class="px-2 text-[10px] font-semibold text-[var(--text-dim)] uppercase tracking-wider mb-1">
+            TABLE OF CONTENTS
+          </div>
+          
+            <button data-toc-id="heading-0-career-internships-growth" onclick="scrollToHeading('heading-0-career-internships-growth')" class="w-full text-left rounded-lg px-2 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors truncate flex items-center gap-1.5 cursor-pointer font-medium">
+              <i data-lucide="hash" class="h-3 w-3 opacity-40 shrink-0"></i>
+              <span class="truncate">Career, Internships &amp; Growth</span>
+            </button>
+          
+            <button data-toc-id="heading-2-summer-2027-internship-targets" onclick="scrollToHeading('heading-2-summer-2027-internship-targets')" class="w-full text-left rounded-lg px-2 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors truncate flex items-center gap-1.5 cursor-pointer pl-4">
+              <i data-lucide="hash" class="h-3 w-3 opacity-40 shrink-0"></i>
+              <span class="truncate">Summer 2027 Internship Targets</span>
+            </button>
+          
+        
+      </div>
+
+      </div>
+      </div>
+
+      <!-- Bottom SoulSpace Branding & Theme Toggle -->
+      <div class="shrink-0 px-2.5 pb-2.5 pt-2 flex items-center justify-between gap-2">
+        <a href="https://www.soularise.space/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 min-w-0 group no-underline rounded-lg px-1.5 py-1 hover:bg-[var(--bg-accent)] transition-colors flex-1" title="Visit SoulSpace">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center">
+            <svg class="h-8 w-8" viewBox="0 0 512 512" fill="none" role="img" aria-label="SoulSpace Logo">
   <defs>
     <linearGradient id="ghost-ring" x1="-201" y1="0" x2="201" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#2563EB" />
@@ -519,10 +670,30 @@
     <path class="soulspace-ghost-body" d="M 373.2 112.5 C 375.2 132.8, 381.4 139.0, 401.7 143.9 C 381.4 148.8, 375.2 155.0, 373.2 175.3 C 371.2 155.0, 365.0 148.8, 344.7 143.9 C 365.0 139.0, 371.2 132.8, 373.2 112.5 Z" />
   </g>
 </svg>
-              </span>
-            </span>
-            
-          </a>
+          </span>
+          <span class="text-xs font-medium text-[var(--text-muted)] group-hover:text-[var(--text-main)] truncate">Made with SoulSpace</span>
+        </a>
+        <button onclick="toggleTheme()" class="h-8 w-8 shrink-0 rounded-lg hover:bg-[var(--bg-accent)] flex items-center justify-center text-xs transition-colors cursor-pointer text-[var(--text-muted)] hover:text-[var(--text-main)]" title="Toggle theme">
+          <span class="theme-icon-container">
+            <i data-lucide="moon" class="h-4 w-4"></i>
+          </span>
+        </button>
+      </div>
+    </aside>
+    </div>
+  
+
+  <!-- Main Canvas Area -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
+    
+    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
+    <header class="sticky top-0 z-20 bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
+      <!-- Left: Sidebar Toggle or Brand Logo -->
+      <div class="flex items-center gap-2 min-w-0 justify-self-start">
+        
+          <button id="sidebar-toggle-btn" aria-controls="guest-sidebar" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
+            <i data-lucide="panel-left-open" class="h-4 w-4"></i>
+          </button>
         
       </div>
 
@@ -563,7 +734,7 @@
       <div id="floating-toc-root" class="fixed right-3 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 z-30 flex flex-row-reverse items-end select-none group pointer-events-auto">
         <!-- 1. Sleek Vertical Dashes Indicator (Right edge) -->
         <div id="floating-toc-dashes" class="flex flex-col items-end gap-1.5 py-2 px-1.5 cursor-pointer rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors" title="Table of contents" onclick="toggleFloatingToc()">
-          <div data-toc-dash="heading-0-career-internships-growth" onclick="event.stopPropagation(); scrollToHeading('heading-0-career-internships-growth')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-black dark:bg-white shadow-[0_0_8px_rgba(255,255,255,0.7)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-2-summer-2027-internship-targets" onclick="event.stopPropagation(); scrollToHeading('heading-2-summer-2027-internship-targets')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-neutral-400/40 dark:bg-neutral-600 opacity-70 hover:opacity-100"></div>
+          <div data-toc-dash="heading-0-career-internships-growth" onclick="event.stopPropagation(); scrollToHeading('heading-0-career-internships-growth')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-4 h-[3px] bg-[var(--text-main)] scale-x-110 opacity-100"></div><div data-toc-dash="heading-2-summer-2027-internship-targets" onclick="event.stopPropagation(); scrollToHeading('heading-2-summer-2027-internship-targets')" class="toc-dash rounded-full transition-all duration-200 cursor-pointer w-3 h-[2.5px] bg-[var(--text-dim)]/40 opacity-70 hover:opacity-100"></div>
         </div>
 
         <!-- 2. Minimal Expanded Outline Card -->
@@ -663,7 +834,7 @@
   </g>
 </svg>
           </span>
-          
+          <span>Soul Space</span>
         </span>
         <span>on GitHub Pages</span>
       </div>
