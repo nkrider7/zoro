@@ -27,7 +27,7 @@
     (function () {
       try {
         var saved = localStorage.getItem("soulspace.theme") || localStorage.getItem("soulspace-theme");
-        var cfgTheme = "dark";
+        var cfgTheme = "light";
         var theme = saved || (cfgTheme !== "system" ? cfgTheme : "system");
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var isDark = theme === "dark" || (theme === "system" && prefersDark);
@@ -201,7 +201,7 @@
       --text-main: #ffffd6;
       --text-muted: color-mix(in srgb, #ffffd6 68%, #2e002c);
     }
-    :root, html.dark { --primary-color: #ec4899; }
+    :root, html.dark { --primary-color: #ef4444; }
     html, body, h1, h2, h3, h4, h5, h6, p, li, td, th, button, input, select { font-family: "Sora", sans-serif !important; }
 
     .bn-bg-gray { background-color: var(--bn-bg-gray) !important; }
@@ -486,7 +486,7 @@
     <div id="guest-sidebar-shell" class="shrink-0 md:z-30">
     <aside id="guest-sidebar" aria-label="Page navigation" class="z-50 flex flex-col overflow-hidden rounded-2xl bg-[var(--bg-sidebar)] shadow-lg ring-1 ring-[var(--border-color)] select-none md:shadow-sm">
 
-      <!-- Top Brand Header with SoulSpace Ghost Planet Logo -->
+      <!-- Top Brand Header -->
       <div class="flex h-[3.25rem] shrink-0 items-center justify-between px-3">
         <div class="flex items-center gap-2 min-w-0">
           <a href="https://www.soularise.space/" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-accent)] transition-colors" title="Soul Space">
@@ -538,7 +538,8 @@
             placeholder="Search pages..."
             autocomplete="off"
             oninput="filterSidebarSearch(this.value)"
-            class="h-8 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-muted)]/45 pl-8 pr-2.5 text-xs text-[var(--text-main)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--primary-color)] transition-colors"
+            class="h-8 w-full rounded-lg border border-[var(--border-color)] pl-8 pr-2.5 text-xs text-[var(--text-main)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--primary-color)] transition-colors"
+            style="background-color: color-mix(in srgb, var(--text-main) 6%, transparent);"
             aria-label="Search pages and content"
           />
         </div>
@@ -772,13 +773,13 @@
       
       <!-- Page Icon Overlapping Banner -->
       
-        <div class="relative z-10 w-fit mb-4  select-none">
+        <div class="relative z-10 w-fit mb-4 mx-auto select-none">
           <span class="inline-flex items-center justify-center leading-none select-none text-[3.75rem] sm:text-[4rem]">💼</span>
         </div>
       
 
       <!-- Title & Metadata -->
-      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 ">
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--text-main)] mb-3 text-center">
         Career &amp; Growth
       </h1>
       
