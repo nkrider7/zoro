@@ -181,44 +181,7 @@
       --bn-bg-pink: #69314c;
     }
 
-    :root {
-      --bg-main: #F5BBD6;
-      --bg-sidebar: color-mix(in srgb, #F5BBD6 95%, #551838);
-      --bg-card: color-mix(in srgb, #F5BBD6 97%, #551838);
-      --bg-muted: color-mix(in srgb, #F5BBD6 90%, #551838);
-      --bg-accent: color-mix(in srgb, #F5BBD6 86%, #551838);
-      --border-color: color-mix(in srgb, #D990B4 100%, transparent);
-      --border-subtle: color-mix(in srgb, #D990B4 50%, transparent);
-      --text-main: #551838;
-      --text-muted: color-mix(in srgb, #551838 68%, #F5BBD6);
-      --text-dim: color-mix(in srgb, #551838 52%, #F5BBD6);
-      --code-bg: color-mix(in srgb, #F5BBD6 94%, #551838);
-      --code-header-bg: color-mix(in srgb, #551838 3%, transparent);
-      --code-border: color-mix(in srgb, #D990B4 100%, transparent);
-      --code-text: #551838;
-      --code-muted: color-mix(in srgb, #551838 68%, #F5BBD6);
-      --code-btn-hover: color-mix(in srgb, #551838 7%, transparent);
-    }
-    html.dark {
-      --bg-main: #2E0614;
-      --bg-sidebar: color-mix(in srgb, #2E0614 95%, #FFDAEB);
-      --bg-card: color-mix(in srgb, #2E0614 97%, #FFDAEB);
-      --bg-muted: color-mix(in srgb, #2E0614 90%, #FFDAEB);
-      --bg-accent: color-mix(in srgb, #2E0614 86%, #FFDAEB);
-      --border-color: color-mix(in srgb, #54223E 36%, transparent);
-      --border-subtle: color-mix(in srgb, #54223E 18%, transparent);
-      --text-main: #FFDAEB;
-      --text-muted: color-mix(in srgb, #FFDAEB 68%, #2E0614);
-      --text-dim: color-mix(in srgb, #FFDAEB 52%, #2E0614);
-      --code-bg: color-mix(in srgb, #2E0614 94%, #FFDAEB);
-      --code-header-bg: color-mix(in srgb, #FFDAEB 3%, transparent);
-      --code-border: color-mix(in srgb, #54223E 36%, transparent);
-      --code-text: #FFDAEB;
-      --code-muted: color-mix(in srgb, #FFDAEB 68%, #2E0614);
-      --code-btn-hover: color-mix(in srgb, #FFDAEB 7%, transparent);
-    }
-    :root, html.dark { --primary-color: #730E4A; }
-    html, body, h1, h2, h3, h4, h5, h6, p, li, td, th, button, input, select { font-family: "Google Sans Flex", sans-serif !important; }
+    
 
     .bn-bg-gray { background-color: var(--bn-bg-gray) !important; }
     .bn-bg-brown { background-color: var(--bn-bg-brown) !important; }
@@ -1415,14 +1378,14 @@
             return '<span class="text-[var(--text-dim)]">—</span>';
           }
           if (prop.type === 'title' || prop.id === 'title') {
-            return '<span class="font-medium text-[var(--text-main)]">' + escapeHtml(String(val)) + '</span>';
+            return '<span class="font-medium text-[var(--text-main)] whitespace-nowrap">' + escapeHtml(String(val)) + '</span>';
           }
           if (prop.type === 'status') {
             const opt = getOptionConfig(prop, val);
             const colorKey = (opt && opt.color) || 'gray';
             const cfg = COLOR_MAP[colorKey] || COLOR_MAP.gray;
             const label = opt ? opt.name : String(val);
-            return '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium border ' + cfg.badge + '">' +
+            return '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium leading-4 border whitespace-nowrap shrink-0 ' + cfg.badge + '">' +
               '<span class="h-1.5 w-1.5 rounded-full shrink-0" style="background-color:' + cfg.dot + '"></span>' +
               '<span>' + escapeHtml(label) + '</span></span>';
           }
@@ -1431,16 +1394,16 @@
             const colorKey = (opt && opt.color) || 'blue';
             const cfg = COLOR_MAP[colorKey] || COLOR_MAP.blue;
             const label = opt ? opt.name : String(val);
-            return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium border ' + cfg.badge + '">' + escapeHtml(label) + '</span>';
+            return '<span class="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-medium leading-4 border whitespace-nowrap shrink-0 ' + cfg.badge + '">' + escapeHtml(label) + '</span>';
           }
           if (prop.type === 'multi_select') {
             const arr = Array.isArray(val) ? val : [val];
-            return '<div class="flex flex-wrap gap-1">' + arr.map(function(item) {
+            return '<div class="flex flex-nowrap items-center gap-1">' + arr.map(function(item) {
               const opt = getOptionConfig(prop, item);
               const colorKey = (opt && opt.color) || 'purple';
               const cfg = COLOR_MAP[colorKey] || COLOR_MAP.purple;
               const label = opt ? opt.name : String(item);
-              return '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium border ' + cfg.badge + '">' + escapeHtml(label) + '</span>';
+              return '<span class="inline-flex items-center px-2 py-0.5 rounded-[5px] text-[11px] font-medium leading-4 border whitespace-nowrap shrink-0 ' + cfg.badge + '">' + escapeHtml(label) + '</span>';
             }).join('') + '</div>';
           }
           if (prop.type === 'date') {
@@ -1830,7 +1793,7 @@
                 h += '<tr data-db-row-id="' + escapeHtml(r.id) + '" class="hover:bg-[var(--bg-accent)]/30 transition-colors cursor-pointer">';
                 visProps.forEach(function(p) {
                   const val = r.values ? r.values[p.id] : null;
-                  h += '<td class="px-3.5 py-2 align-middle border-r border-[var(--border-subtle)] last:border-r-0">' + formatCellValue(p, val) + '</td>';
+                  h += '<td class="px-3.5 py-2 align-middle whitespace-nowrap border-r border-[var(--border-subtle)] last:border-r-0">' + formatCellValue(p, val) + '</td>';
                 });
                 h += '</tr>';
               });
