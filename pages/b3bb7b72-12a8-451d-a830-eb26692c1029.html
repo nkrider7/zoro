@@ -432,14 +432,11 @@
     }
 
     /* Active TOC item highlight */
-    .active-toc {
-      background-color: rgba(99, 102, 241, 0.12) !important;
-      color: #6366f1 !important;
-      font-weight: 600 !important;
-    }
+    .active-toc,
     html.dark .active-toc {
-      color: #818cf8 !important;
-      background-color: rgba(129, 140, 248, 0.15) !important;
+      background-color: color-mix(in srgb, var(--primary-color) 14%, transparent) !important;
+      color: var(--primary-color) !important;
+      font-weight: 600 !important;
     }
     #guest-sidebar {
       position: fixed;
@@ -541,7 +538,7 @@
             placeholder="Search pages..."
             autocomplete="off"
             oninput="filterSidebarSearch(this.value)"
-            class="h-8 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)]/80 pl-8 pr-2.5 text-xs text-[var(--text-main)] placeholder-[var(--text-dim)] outline-none focus:border-indigo-500/70 transition-colors"
+            class="h-8 w-full rounded-lg border border-[var(--border-color)] bg-[var(--bg-muted)]/45 pl-8 pr-2.5 text-xs text-[var(--text-main)] placeholder-[var(--text-dim)] outline-none focus:border-[var(--primary-color)] transition-colors"
             aria-label="Search pages and content"
           />
         </div>
@@ -749,7 +746,7 @@
         </div>
 
         <!-- 2. Minimal Expanded Outline Card -->
-        <div id="floating-toc-card" class="mr-1.5 hidden flex-col rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)]/95 backdrop-blur-md shadow-lg p-1.5 min-w-[180px] max-w-[240px] max-h-[60vh] overflow-hidden transition-all duration-150 origin-right">
+        <div id="floating-toc-card" class="mr-1.5 hidden flex-col rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)] shadow-lg p-1.5 min-w-[180px] max-w-[240px] max-h-[60vh] overflow-hidden transition-all duration-150 origin-right">
           <div class="flex items-center justify-between px-2 py-1 text-[10px] font-medium text-[var(--text-dim)] tracking-wide">
             <span>Contents</span>
             <button id="floating-toc-pin" type="button" onclick="togglePinFloatingToc(event)" class="inline-flex h-4 w-4 items-center justify-center rounded text-[var(--text-muted)] hover:bg-[var(--bg-accent)] hover:text-[var(--text-main)] cursor-pointer" title="Pin open">
@@ -927,7 +924,7 @@
           break;
         }
         out += clientEscapeHtml(text.slice(pos, idx));
-        out += '<mark class="rounded bg-indigo-500/25 px-0.5 text-[var(--text-main)]">' + clientEscapeHtml(text.slice(idx, idx + query.length)) + '</mark>';
+        out += '<mark class="rounded px-0.5 text-[var(--text-main)]" style="background-color: color-mix(in srgb, var(--primary-color) 24%, transparent);">' + clientEscapeHtml(text.slice(idx, idx + query.length)) + '</mark>';
         pos = idx + query.length;
       }
       return out;
@@ -1042,9 +1039,9 @@
       const pinBtn = document.getElementById('floating-toc-pin');
       if (pinBtn) {
         if (floatingTocPinned) {
-          pinBtn.classList.add('bg-primary/20', 'text-indigo-600', 'dark:text-indigo-400');
+          pinBtn.classList.add('bg-[var(--primary-color)]/15', 'text-[var(--primary-color)]');
         } else {
-          pinBtn.classList.remove('bg-primary/20', 'text-indigo-600', 'dark:text-indigo-400');
+          pinBtn.classList.remove('bg-[var(--primary-color)]/15', 'text-[var(--primary-color)]');
         }
       }
     }
@@ -1110,13 +1107,13 @@
           if (id === activeId) {
             btn.classList.add('active-toc');
             if (bullet) {
-              bullet.classList.add('bg-indigo-600', 'dark:bg-indigo-400', 'scale-125');
+              bullet.classList.add('bg-[var(--primary-color)]', 'scale-125');
               bullet.classList.remove('bg-neutral-400/40');
             }
           } else {
             btn.classList.remove('active-toc');
             if (bullet) {
-              bullet.classList.remove('bg-indigo-600', 'dark:bg-indigo-400', 'scale-125');
+              bullet.classList.remove('bg-[var(--primary-color)]', 'scale-125');
               bullet.classList.add('bg-neutral-400/40');
             }
           }
@@ -1126,10 +1123,10 @@
         dashes.forEach(dash => {
           const id = dash.getAttribute('data-toc-dash');
           if (id === activeId) {
-            dash.classList.add('h-[3px]', 'bg-black', 'dark:bg-white', 'shadow-[0_0_8px_rgba(255,255,255,0.7)]', 'scale-x-110', 'opacity-100');
+            dash.classList.add('h-[3px]', 'bg-[var(--text-main)]', 'scale-x-110', 'opacity-100');
             dash.classList.remove('h-[2.5px]', 'bg-neutral-400/40', 'dark:bg-neutral-600', 'opacity-70');
           } else {
-            dash.classList.remove('h-[3px]', 'bg-black', 'dark:bg-white', 'shadow-[0_0_8px_rgba(255,255,255,0.7)]', 'scale-x-110', 'opacity-100');
+            dash.classList.remove('h-[3px]', 'bg-[var(--text-main)]', 'scale-x-110', 'opacity-100');
             dash.classList.add('h-[2.5px]', 'bg-neutral-400/40', 'dark:bg-neutral-600', 'opacity-70');
           }
         });
