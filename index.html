@@ -522,7 +522,7 @@
           <!-- Main Document Item -->
           <a href="index.html" onclick="closeSidebarOnMobile()" class="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] leading-5 transition-colors truncate no-underline bg-[var(--bg-accent)] font-semibold text-[var(--text-main)]">
             <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-              <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
+              <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342635/orange_flower_girl.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
             </div>
             <span class="truncate">Student Dashboard</span>
           </a>
@@ -689,43 +689,43 @@
   <!-- Main Canvas Area -->
   <div class="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto w-full">
     
-    <!-- Top Sticky Header Bar (Minimal 3-Column Layout with Centered Page Title) -->
-    <header class="sticky top-0 z-20 bg-[var(--bg-main)]/85 backdrop-blur-md px-3 sm:px-5 h-12 grid grid-cols-[1fr_auto_1fr] items-center gap-2 select-none">
-      <!-- Left: Sidebar Toggle or Brand Logo -->
-      <div class="flex items-center gap-2 min-w-0 justify-self-start">
-        
-          <button id="sidebar-toggle-btn" aria-controls="guest-sidebar" onclick="toggleSidebar()" class="h-8 w-8 shrink-0 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle sidebar">
-            <i data-lucide="panel-left-open" class="h-4 w-4"></i>
-          </button>
-        
-      </div>
-
-      <!-- Center: Page Icon & Title -->
-      <div id="navbar-page-title" class="flex items-center justify-center gap-1.5 min-w-0 max-w-[56vw] sm:max-w-[44vw] justify-self-center">
-        
-        <div class="flex items-center gap-1.5 min-w-0">
-          <div class="h-4 w-4 shrink-0 flex items-center justify-center text-xs">
-            <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-4 w-4 rounded-xs object-cover shrink-0" />
+    
+    <!-- Floating Icon-Only Controls (when Top Header Bar is hidden) -->
+    
+      <button id="sidebar-toggle-btn" aria-controls="guest-sidebar" onclick="toggleSidebar()" class="fixed top-3 left-3 z-30 h-8 w-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center shadow-xs transition-colors cursor-pointer" title="Open sidebar">
+        <i data-lucide="panel-left-open" class="h-4 w-4"></i>
+      </button>
+    
+    <div class="fixed top-3 right-3 z-30 flex items-center gap-1 select-none">
+      <button onclick="toggleTheme()" class="h-8 w-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center shadow-xs transition-colors cursor-pointer" title="Toggle theme">
+        <span class="theme-icon-container">
+          <i data-lucide="moon" class="h-4 w-4"></i>
+        </span>
+      </button>
+      <div class="relative">
+        <button id="page-more-btn" type="button" onclick="togglePageMoreMenu(event)" class="h-8 w-8 rounded-lg border border-[var(--border-color)] bg-[var(--bg-main)]/85 backdrop-blur-md text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center shadow-xs transition-colors cursor-pointer" title="Page options" aria-label="Page options" aria-expanded="false">
+          <i data-lucide="more-horizontal" class="h-4 w-4"></i>
+        </button>
+        <div id="page-more-menu" class="hidden absolute right-0 top-full mt-1.5 w-48 rounded-xl border border-[var(--border-color)] bg-[var(--bg-main)] shadow-xl p-2 z-40">
+          <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-dim)]">Page Width</div>
+          <div class="mt-1 space-y-0.5">
+            <button type="button" data-width-option="standard" onclick="applyPageWidth('standard', true); closePageMoreMenu();" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer">
+              <span class="flex items-center gap-2"><i data-lucide="fold-horizontal" class="h-3.5 w-3.5"></i><span>Standard</span></span>
+              <i data-lucide="check" class="width-check hidden h-3.5 w-3.5 text-[var(--primary-color)]"></i>
+            </button>
+            <button type="button" data-width-option="wide" onclick="applyPageWidth('wide', true); closePageMoreMenu();" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer">
+              <span class="flex items-center gap-2"><i data-lucide="unfold-horizontal" class="h-3.5 w-3.5"></i><span>Wide</span></span>
+              <i data-lucide="check" class="width-check hidden h-3.5 w-3.5 text-[var(--primary-color)]"></i>
+            </button>
+            <button type="button" data-width-option="full" onclick="applyPageWidth('full', true); closePageMoreMenu();" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] transition-colors cursor-pointer">
+              <span class="flex items-center gap-2"><i data-lucide="maximize-2" class="h-3.5 w-3.5"></i><span>Full</span></span>
+              <i data-lucide="check" class="width-check hidden h-3.5 w-3.5 text-[var(--primary-color)]"></i>
+            </button>
           </div>
-          <span class="text-xs sm:text-[13px] font-semibold tracking-tight text-[var(--text-main)] truncate">Student Dashboard</span>
         </div>
       </div>
-
-      <!-- Right: Minimal Page Width & Theme Controls -->
-      <div class="flex items-center gap-1 shrink-0 justify-self-end">
-        <button id="page-width-btn" onclick="cyclePageWidth()" class="h-8 w-8 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Page width (Standard / Wide / Full)">
-          <span id="page-width-icon">
-            <i data-lucide="fold-horizontal" class="h-4 w-4"></i>
-          </span>
-        </button>
-
-        <button onclick="toggleTheme()" class="h-8 w-8 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-accent)] flex items-center justify-center transition-colors cursor-pointer" title="Toggle theme">
-          <span class="theme-icon-container">
-            <i data-lucide="moon" class="h-4 w-4"></i>
-          </span>
-        </button>
-      </div>
-    </header>
+    </div>
+    
 
     <!-- Floating Notion-Style Table of Contents (Right Edge Indicator & Hover Outline) -->
     
@@ -769,9 +769,9 @@
     <!-- Note Cover Banner -->
     
       <div class="relative mb-0 w-full select-none">
-        <div class="relative w-full overflow-hidden bg-[var(--bg-muted)] transition-[height] duration-150 ease-out" style="height: 96px;">
+        <div class="relative w-full overflow-hidden bg-[var(--bg-muted)] transition-[height] duration-150 ease-out" style="height: 264px;">
           <div class="absolute inset-0 overflow-hidden" style="contain: paint;">
-            <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1792312508/Neon_Pixel_Cockpit_Overlooking_Space.webp" alt="" class="absolute inset-0 h-full w-full object-cover select-none" style="object-position: 50% 50%; transform: scale(1); transform-origin: 50% 50%;" />
+            <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1792312515/Summer_Porch_Reading_by_the_Sea.webp" alt="" class="absolute inset-0 h-full w-full object-cover select-none" style="object-position: 50% 50%; transform: scale(1); transform-origin: 50% 50%;" />
           </div>
           
         </div>
@@ -784,7 +784,7 @@
       <!-- Page Icon Overlapping Banner -->
       
         <div class="relative z-10 w-fit -mt-10 mb-4 mx-auto select-none">
-          <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342644/swiggy_boy.webp" alt="" class="h-[78px] w-[78px] sm:h-[88px] sm:w-[88px] rounded-xl object-cover select-none" />
+          <img src="https://res.cloudinary.com/heaa0mxa/image/upload/v1797342635/orange_flower_girl.webp" alt="" class="h-[78px] w-[78px] sm:h-[88px] sm:w-[88px] rounded-xl object-cover select-none" style="width: 120px; height: 120px;" />
         </div>
       
 
@@ -1386,17 +1386,15 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
       });
     }
 
-    // 5. Page Width Toggle (Standard / Wide / Full)
+    // 5. Page Width & Three-Dot More Menu (Standard / Wide / Full)
     const WIDTH_PRESETS = [
-      { id: 'standard', class: 'max-w-4xl', icon: 'fold-horizontal', title: 'Page width: Standard (Click for Wide)' },
-      { id: 'wide', class: 'max-w-6xl', icon: 'unfold-horizontal', title: 'Page width: Wide (Click for Full)' },
-      { id: 'full', class: 'max-w-none', icon: 'maximize-2', title: 'Page width: Full (Click for Standard)' }
+      { id: 'standard', class: 'max-w-4xl' },
+      { id: 'wide', class: 'max-w-6xl' },
+      { id: 'full', class: 'max-w-none' }
     ];
 
     function applyPageWidth(presetId, save) {
       const container = document.getElementById('main-document-container');
-      const iconSpan = document.getElementById('page-width-icon');
-      const btn = document.getElementById('page-width-btn');
       const preset = WIDTH_PRESETS.find(p => p.id === presetId) || WIDTH_PRESETS[0];
 
       if (container) {
@@ -1404,16 +1402,14 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
         container.classList.add(preset.class);
       }
 
-      if (btn) {
-        btn.setAttribute('title', preset.title);
-      }
-
-      if (iconSpan) {
-        iconSpan.innerHTML = '<i data-lucide="' + preset.icon + '" class="h-3.5 w-3.5"></i>';
-        if (window.lucide) {
-          lucide.createIcons();
-        }
-      }
+      document.querySelectorAll('[data-width-option]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-width-option') === preset.id;
+        btn.classList.toggle('bg-[var(--bg-accent)]', isSelected);
+        btn.classList.toggle('text-[var(--text-main)]', isSelected);
+        btn.classList.toggle('font-medium', isSelected);
+        const chk = btn.querySelector('.width-check');
+        if (chk) chk.classList.toggle('hidden', !isSelected);
+      });
 
       if (save) {
         try {
@@ -1422,12 +1418,35 @@ document.querySelectorAll(&#039;[aria-label=&quot;Page icon preview&quot;]&#039;
       }
     }
 
-    function cyclePageWidth() {
-      const current = localStorage.getItem('soulspace-page-width') || 'full';
-      const currentIndex = WIDTH_PRESETS.findIndex(p => p.id === current);
-      const nextIndex = (currentIndex + 1) % WIDTH_PRESETS.length;
-      applyPageWidth(WIDTH_PRESETS[nextIndex].id, true);
+    function togglePageMoreMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('page-more-menu');
+      const btn = document.getElementById('page-more-btn');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      if (btn) btn.setAttribute('aria-expanded', String(isHidden));
     }
+
+    function closePageMoreMenu() {
+      const menu = document.getElementById('page-more-menu');
+      const btn = document.getElementById('page-more-btn');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      const menu = document.getElementById('page-more-menu');
+      const btn = document.getElementById('page-more-btn');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+        closePageMoreMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePageMoreMenu();
+    });
 
     try {
       const savedWidth = localStorage.getItem('soulspace-page-width') || 'full';
